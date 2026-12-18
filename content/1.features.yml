@@ -1,8 +1,8 @@
 title: Explore Lucy VPMS features
-description: Placeholder copy for a dedicated features overview. Use this page to introduce the product in broad strokes before drilling into each workflow area below.
+description: Lucy VPMS puts scheduling, medical records, billing, inventory and pet parent access in one system. Here is what each part does for your clinic.
 seo:
   title: Features
-  description: Placeholder overview text for the Lucy VPMS features page.
+  description: See how Lucy VPMS handles scheduling, medical records, billing, inventory and pet parent access for veterinary clinics, all in the cloud.
 sections:
   - id: scheduling
     title: Keeps you on schedule
@@ -24,6 +24,7 @@ sections:
     description: Create, access, and update patient records with tools designed for the realities of clinical care.
     orientation: horizontal
     reverse: true
+    demo: patient-workspace
     features:
       - name: Unified patient timelines
         description: Comprehensive timelines that bring together medical history, treatments, and communications in one place.
@@ -38,6 +39,7 @@ sections:
     title: Billing, inventory, and follow-up in one system
     description: Streamline your clinic's operations with integrated tools for billing, inventory management, and post-visit follow-up.
     orientation: horizontal
+    demo: operations-showcase
     features:
       - name: Checkout without double entry
         description: Turn completed treatments into invoices with fewer manual handoffs.
@@ -59,7 +61,7 @@ sections:
         icon: i-lucide-file-heart
       - name: Easy sign-in
         description: Simple and secure sign-in process for parents to access their pet's information.
-        icon: i-lucide-file-text
+        icon: i-lucide-log-in
       - name: Secure cloud access
         description: Parents can access and export their pet's records from any device without needing to call.
         icon: i-lucide-cloud

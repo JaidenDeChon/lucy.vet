@@ -31,6 +31,11 @@ const createFeatureItemSchema = () =>
     icon: z.string().nonempty().editor({ input: 'icon' })
   })
 
+const createCardSchema = () =>
+  createFeatureItemSchema().extend({
+    to: z.string().optional()
+  })
+
 const createLinkSchema = () =>
   z.object({
     label: z.string().nonempty(),
@@ -98,6 +103,20 @@ export const collections = {
     type: 'page',
     schema: z.object({
       sections: z.array(createSectionSchema())
+    })
+  }),
+  getStarted: defineCollection({
+    source: '3.get-started.yml',
+    type: 'page',
+    schema: z.object({
+      badge: z.string().optional(),
+      links: z.array(createLinkSchema()),
+      paths: createBaseSchema().extend({
+        items: z.array(createCardSchema())
+      }),
+      explore: createBaseSchema().extend({
+        items: z.array(createCardSchema())
+      })
     })
   }),
   docs: defineCollection({

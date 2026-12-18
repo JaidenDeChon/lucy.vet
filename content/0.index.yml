@@ -12,7 +12,7 @@ hero:
       icon: i-lucide-arrow-down
       to: "#watch-the-demo"
       size: xl
-    - label: Sign up
+    - label: Get started
       icon: i-lucide-user-plus
       size: xl
       color: primary
@@ -148,11 +148,9 @@ cta:
   description: Watch the demo today and see how Lucy VPMS can transform your veterinary practice. 
   links:
     - label: Watch the demo
-      to: '/get-started'
-      target: _blank
-      trailingIcon: i-lucide-arrow-up
-    - label: Sign up
-      to: '/sign-up'
-      target: _blank
+      to: "#watch-the-demo"
+      icon: i-lucide-arrow-up
+    - label: Get started
+      to: /get-started
       variant: subtle
       icon: i-lucide-user-plus

@@ -1,0 +1,49 @@
+title: Get started with Lucy VPMS
+description: Lucy VPMS is in pre-alpha. Clinics that already use it sign in at app.lucy.vet, and each clinic's administrator sets up accounts for their staff.
+seo:
+  title: Get started
+  description: How to sign in to Lucy VPMS, get an account at a clinic that uses it, and where the pre-alpha stands for new clinics.
+badge: Now in Pre-Alpha
+links:
+  - label: Sign in
+    icon: i-lucide-log-in
+    size: xl
+    to: https://app.lucy.vet
+  - label: See pricing
+    icon: i-lucide-credit-card
+    size: xl
+    color: neutral
+    variant: subtle
+    to: /pricing
+paths:
+  title: Find your way in
+  description: Pick the line that fits you.
+  items:
+    - title: I already have an account
+      description: Sign in at app.lucy.vet with your email and password. If you work at more than one clinic, you choose which one to open after you sign in.
+      icon: i-lucide-log-in
+      to: https://app.lucy.vet
+    - title: My clinic uses Lucy, but I don't have an account
+      description: Ask your clinic's administrator to add you. Administrators add staff and choose each person's role from Clinic Settings.
+      icon: i-lucide-user-plus
+    # TODO(Jaiden): say how a new clinic can ask to join the pre-alpha (an
+    # email address, a form or a waitlist) and link it from this card.
+    - title: I want Lucy VPMS for my clinic
+      description: New clinics can't sign up on this site yet while Lucy VPMS is in pre-alpha. Check back here for updates.
+      icon: i-lucide-hospital
+explore:
+  title: Learn more before you start
+  description: See what Lucy VPMS does, compare the plans and read how it works.
+  items:
+    - title: Features
+      description: Scheduling, medical records, billing, inventory and pet parent access, section by section.
+      icon: i-lucide-sparkles
+      to: /features
+    - title: Pricing
+      description: Three plans with full access to all features. They differ in storage and staff accounts.
+      icon: i-lucide-credit-card
+      to: /pricing
+    - title: Docs
+      description: How to sign in, what each staff role can do and where to find things in the app.
+      icon: i-lucide-book
+      to: /docs/getting-started

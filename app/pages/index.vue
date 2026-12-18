@@ -143,7 +143,7 @@ useSeoMeta({
       </template>
 
       <Motion
-        class="order-first lg:order-last mt-"
+        class="order-first lg:order-last"
         :initial="{
           scale: 1.1,
           opacity: 0,

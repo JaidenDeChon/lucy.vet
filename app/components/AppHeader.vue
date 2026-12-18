@@ -46,7 +46,8 @@ const items = computed(() => [
         icon="i-lucide-log-in"
         color="neutral"
         variant="ghost"
-        to="/login"
+        to="https://app.lucy.vet"
+        aria-label="Sign in"
         class="lg:hidden"
       />
 

@@ -4,18 +4,34 @@
  * section. Autoplay pauses while the visitor's mouse is over the showcase so
  * they can interact with each demo, and resumes when they leave.
  *
+ * Pass `only` to show a subset of the slides (the features page shows just
+ * billing and inventory in its operations section).
+ *
  * The stock carousel dots are replaced with a custom pager: small round dots
  * (padded so the hitbox stays comfortable) where the active dot stretches
  * into a pill holding a progress fill for the current autoplay interval.
  * Clicking the active pill toggles the autoplay timer, and the fill freezes
  * or resumes to match.
  */
-const slides = [
+const ALL_SLIDES = [
   { key: 'appointments', label: 'Upcoming appointments' },
   { key: 'patients', label: 'Patients and parents' },
   { key: 'billing', label: 'Billing ledger' },
   { key: 'inventory', label: 'Inventory' }
 ] as const
+
+type ShowcaseSlideKey = (typeof ALL_SLIDES)[number]['key']
+
+const props = defineProps<{
+  /** Slide keys to show, in showcase order. Omit to show every slide. */
+  only?: readonly ShowcaseSlideKey[]
+}>()
+
+// Read once at setup rather than as a computed: the slide set never changes
+// after mount, and the carousel needs a stable items reference (see below).
+const slides = props.only?.length
+  ? ALL_SLIDES.filter((slide) => props.only?.includes(slide.key))
+  : [...ALL_SLIDES]
 
 const AUTOPLAY_DELAY = 8000
 
