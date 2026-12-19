@@ -17,6 +17,7 @@ Built with [Nuxt](https://nuxt.com), [Nuxt UI](https://ui.nuxt.com) and [Nuxt Co
 | `app/pages/` | One Vue page per route |
 | `app/components/demo/` | Live replicas of app.lucy.vet screens used as product previews |
 | `tools/share-preview/` | Source for the social share image (see its README) |
+| `public/hero/` | The home page photo of Lucy as AVIF and WebP at 480, 640, 768 and 1024px wide, resized from `public/lucy.png` (AVIF quality 60, WebP quality 80). Remake all eight if the photo changes. |
 
 Sections in `content/*.yml` pick their preview with a `demo` key. `app/pages/index.vue` and `app/pages/features.vue` map each key to a demo component, and a section with no demo or image shows a placeholder.
 

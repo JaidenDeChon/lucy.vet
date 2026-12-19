@@ -52,11 +52,17 @@ const columns = [
 
 <template>
   <USeparator class="h-px">
-    <NuxtPicture
-      src="app-logo.svg"
-      :width="140"
-      :img-attrs="{ alt: 'Lucy VPMS logo' }"
-    />
+    <!-- A plain <img> with a root-relative path: the SVG needs no resizing, and
+    the image service's relative "app-logo.svg" didn't load on every page. -->
+    <img
+      src="/app-logo.svg"
+      alt="Lucy VPMS logo"
+      width="140"
+      height="122"
+      loading="lazy"
+      decoding="async"
+      class="block w-[140px] h-auto"
+    >
   </USeparator>
 
   <UFooter :ui="{ top: 'border-b border-default mt-8' }">

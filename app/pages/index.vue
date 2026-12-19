@@ -22,6 +22,52 @@ const demoSectionTitle = computed(() =>
   ).trim()
 )
 
+// Hero photo of Lucy. The files in public/hero/ are resized from
+// public/lucy.png (1495x1576, about 3 MB), so the page never waits on an
+// image service to make them. It shows at most 320px wide on phones and 512px
+// on large screens, and the 1024px files cover 2x and 3x screens.
+const HERO_IMAGE_WIDTHS = [480, 640, 768, 1024] as const
+const heroImageSizes = '(min-width: 1024px) 512px, 320px'
+const heroImageSrcset = (format: 'avif' | 'webp') =>
+  HERO_IMAGE_WIDTHS.map((w) => `/hero/lucy-${w}.${format} ${w}w`).join(', ')
+
+useHead({
+  link: [
+    {
+      rel: 'preload',
+      as: 'image',
+      type: 'image/avif',
+      imagesrcset: heroImageSrcset('avif'),
+      imagesizes: heroImageSizes,
+      fetchpriority: 'high'
+    }
+  ]
+})
+
+const heroImageHidden = { scale: 1.1, opacity: 0, filter: 'blur(20px)' }
+const heroImageShown = { scale: 1, opacity: 1, filter: 'blur(0px)' }
+const heroImage = useTemplateRef<HTMLImageElement>('heroImage')
+const heroImageReady = ref(false)
+const heroImageDelay = ref(0)
+let heroMountedAt = 0
+
+// Keep the photo's usual place in the hero's sequence when it is already
+// there, and play its animation straight away when it arrives late.
+function showHeroImage() {
+  if (heroImageReady.value) return
+  const usualDelay = isVerticalLayout.value ? 0.1 : 0.4
+  const waited = heroMountedAt ? (performance.now() - heroMountedAt) / 1000 : 0
+  heroImageDelay.value = Math.max(0, usualDelay - waited)
+  heroImageReady.value = true
+}
+
+onMounted(() => {
+  heroMountedAt = performance.now()
+  // The prerendered page may finish loading the photo before Vue hydrates and
+  // starts listening for its load event.
+  if (heroImage.value?.complete) showHeroImage()
+})
+
 const title = page.value?.seo?.title || page.value?.title
 const description = page.value?.seo?.description || page.value?.description
 
@@ -142,30 +188,41 @@ useSeoMeta({
         </Motion>
       </template>
 
+      <!-- Lucy stays hidden until her photo has loaded, so the blur-in plays on
+      the real image even when it lands after the rest of the hero. -->
       <Motion
         class="order-first lg:order-last"
-        :initial="{
-          scale: 1.1,
-          opacity: 0,
-          filter: 'blur(20px)'
-        }"
-        :animate="{
-          scale: 1,
-          opacity: 1,
-          filter: 'blur(0px)'
-        }"
+        :initial="heroImageHidden"
+        :animate="heroImageReady ? heroImageShown : heroImageHidden"
         :transition="{
           duration: 0.6,
-          delay: isVerticalLayout ? 0.1 : 0.4
+          delay: heroImageDelay
         }"
       >
-        <NuxtPicture
-          src="lucy.png"
-          format="webp"
-          width="1495"
-          height="1576"
-          :img-attrs="{ class: '-mt-12 mx-auto max-w-xs w-full lg:max-w-lg lg:-mt-16' }"
-        />
+        <picture>
+          <source
+            type="image/avif"
+            :srcset="heroImageSrcset('avif')"
+            :sizes="heroImageSizes"
+          >
+          <source
+            type="image/webp"
+            :srcset="heroImageSrcset('webp')"
+            :sizes="heroImageSizes"
+          >
+          <img
+            ref="heroImage"
+            src="/hero/lucy-640.webp"
+            alt="Lucy, a gray and white dog in a green tutu"
+            width="1024"
+            height="1079"
+            fetchpriority="high"
+            decoding="async"
+            class="-mt-12 mx-auto max-w-xs w-full h-auto lg:max-w-lg lg:-mt-16"
+            @load="showHeroImage"
+            @error="showHeroImage"
+          >
+        </picture>
       </Motion>
     </UPageHero>
 
