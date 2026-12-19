@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const columns = [
+import type { FooterColumn } from '@nuxt/ui'
+
+const linkColumns: FooterColumn[] = [
   {
     label: 'Features',
     children: [
@@ -48,6 +50,14 @@ const columns = [
     ]
   }
 ]
+
+// Footer links never show Nuxt UI's current-page color: the header already
+// shows where you are, and every Features link points into /features, so all
+// four lit up together there.
+const columns = linkColumns.map((column) => ({
+  ...column,
+  children: column.children?.map((link) => ({ ...link, active: false }))
+}))
 </script>
 
 <template>
