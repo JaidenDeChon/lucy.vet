@@ -44,6 +44,14 @@ export default defineNuxtConfig({
     }
   },
 
+  // The header's "Sign in" goes straight to the clinic app. These keep old
+  // links to the template's own login and sign-up forms working.
+  routeRules: {
+    '/login': { redirect: { to: 'https://app.lucy.vet', statusCode: 301 } },
+    '/signup': { redirect: { to: '/get-started', statusCode: 301 } },
+    '/sign-up': { redirect: { to: '/get-started', statusCode: 301 } }
+  },
+
   compatibilityDate: '2024-07-11',
 
   nitro: {

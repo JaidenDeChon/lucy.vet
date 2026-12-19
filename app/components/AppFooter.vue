@@ -1,27 +1,36 @@
 <script setup lang="ts">
 const columns = [
   {
-    label: 'Resources',
+    label: 'Features',
     children: [
       {
-        label: 'Docs'
+        label: 'Calendar',
+        to: '/features#scheduling'
+      },
+      {
+        label: 'Record keeping',
+        to: '/features#records'
+      },
+      {
+        label: 'Billing and inventory',
+        to: '/features#operations'
+      },
+      {
+        label: 'Customer portal',
+        to: '/features#parents'
       }
     ]
   },
   {
-    label: 'Features',
+    label: 'Resources',
     children: [
       {
-        label: 'Calendar'
+        label: 'Docs',
+        to: '/docs/getting-started'
       },
       {
-        label: 'Record keeping'
-      },
-      {
-        label: 'Inventory'
-      },
-      {
-        label: 'Customer portal'
+        label: 'Sign in',
+        to: 'https://app.lucy.vet'
       }
     ]
   },
@@ -29,69 +38,37 @@ const columns = [
     label: 'Company',
     children: [
       {
-        label: 'About'
-      },
-      {
         label: 'Pricing',
         to: '/pricing'
+      },
+      {
+        label: 'Get started',
+        to: '/get-started'
       }
     ]
   }
 ]
-
-const toast = useToast()
-
-const email = ref('')
-const loading = ref(false)
-
-function onSubmit() {
-  loading.value = true
-
-  toast.add({
-    title: 'Subscribed!',
-    description: "You've been subscribed to our newsletter."
-  })
-}
 </script>
 
 <template>
   <USeparator class="h-px">
-    <NuxtPicture
-      src="app-logo.svg"
-      :width="140"
-    />
+    <!-- A plain <img> with a root-relative path: the SVG needs no resizing, and
+    the image service's relative "app-logo.svg" didn't load on every page. -->
+    <img
+      src="/app-logo.svg"
+      alt="Lucy VPMS logo"
+      width="140"
+      height="122"
+      loading="lazy"
+      decoding="async"
+      class="block w-[140px] h-auto"
+    >
   </USeparator>
 
   <UFooter :ui="{ top: 'border-b border-default mt-8' }">
     <template #top>
       <UContainer>
-        <UFooterColumns :columns="columns">
-          <template #right>
-            <form @submit.prevent="onSubmit">
-              <UFormField
-                name="email"
-                label="Subscribe to our newsletter"
-                size="lg"
-              >
-                <UInput
-                  v-model="email"
-                  type="email"
-                  class="w-full"
-                  placeholder="Enter your email"
-                >
-                  <template #trailing>
-                    <UButton
-                      type="submit"
-                      size="xs"
-                      color="neutral"
-                      label="Subscribe"
-                    />
-                  </template>
-                </UInput>
-              </UFormField>
-            </form>
-          </template>
-        </UFooterColumns>
+        <UFooterColumns :columns="columns" />
       </UContainer>
     </template>
 

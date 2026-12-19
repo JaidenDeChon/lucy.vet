@@ -67,11 +67,21 @@ function makeDay(
 }
 
 // Four week rows (June 28 – July 25). The bottom rows crop at the card edge;
-// row four is crop insurance and never fully renders.
+// row four is crop insurance and never fully renders. On phones only the first
+// three columns of the top row show in full, so the trailing June days carry
+// appointments too (the product shows events in out-of-month cells).
 const demoDays: DemoDay[] = [
-  makeDay(28, false),
-  makeDay(29, false),
-  makeDay(30, false),
+  makeDay(28, false, [{ time: '10:00 AM', type: 'Emergency' }]),
+  makeDay(29, false, [
+    { time: '8:30 AM', type: 'Routine Checkup' },
+    { time: '11:00 AM', type: 'Follow-up' },
+    { time: '1:30 PM', type: 'New Patient' },
+    { time: '3:15 PM', type: 'Consultation' }
+  ]),
+  makeDay(30, false, [
+    { time: '9:00 AM', type: 'Procedure' },
+    { time: '2:30 PM', type: 'Follow-up' }
+  ]),
   makeDay(1, true, [
     { time: '9:00 AM', type: 'Routine Checkup' },
     { time: '10:30 AM', type: 'New Patient' },

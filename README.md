@@ -1,62 +1,42 @@
-# Nuxt SaaS Template
+# lucy.vet
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+The marketing site for [Lucy VPMS](https://lucy.vet), a cloud veterinary practice management system. The clinic app itself lives at [app.lucy.vet](https://app.lucy.vet) in a separate repository.
 
-Fully built SaaS application to launch your next project with a landing page, a pricing page, a documentation and a blog powered by [Nuxt UI](https://ui.nuxt.com) components.
+Built with [Nuxt](https://nuxt.com), [Nuxt UI](https://ui.nuxt.com) and [Nuxt Content](https://content.nuxt.com). It started from the Nuxt UI SaaS template.
 
-- [Live demo](https://saas-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
+## What's where
 
-<a href="https://saas-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/saas-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/saas-light.png">
-    <img alt="Nuxt SaaS Template" src="https://ui.nuxt.com/assets/templates/nuxt/saas-light.png">
-  </picture>
-</a>
+| Path | What it holds |
+| --- | --- |
+| `content/0.index.yml` | Home page copy |
+| `content/1.features.yml` | Features page copy |
+| `content/2.pricing.yml` | Plans, prices and the pricing FAQ |
+| `content/3.get-started.yml` | Get started page copy |
+| `content/1.docs/` | The docs at `/docs` |
+| `content.config.ts` | The schema each content file must match |
+| `app/pages/` | One Vue page per route |
+| `app/components/demo/` | Live replicas of app.lucy.vet screens used as product previews |
+| `tools/share-preview/` | Source for the social share image (see its README) |
+| `public/hero/` | The home page photo of Lucy as AVIF and WebP at 480, 640, 768 and 1024px wide, resized from `public/lucy.png` (AVIF quality 60, WebP quality 80). Remake all eight if the photo changes. |
 
-## Quick Start
+Sections in `content/*.yml` pick their preview with a `demo` key. `app/pages/index.vue` and `app/pages/features.vue` map each key to a demo component, and a section with no demo or image shows a placeholder.
 
-```bash [Terminal]
-npm create nuxt@latest -- -t ui/saas
-```
+`/login` redirects to app.lucy.vet, and `/signup` and `/sign-up` redirect to `/get-started` (see `routeRules` in `nuxt.config.ts`).
 
-## Deploy your own
+## Development
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=saas&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fsaas&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fsaas-dark.png&demo-url=https%3A%2F%2Fsaas-template.nuxt.dev%2F&demo-title=Nuxt%20SaaS%20Template&demo-description=A%20SaaS%20template%20with%20landing%2C%20pricing%2C%20docs%20and%20blog%20powered%20by%20Nuxt%20Content.)
-
-## Setup
-
-Make sure to install the dependencies:
+Use [Bun](https://bun.sh).
 
 ```bash
-pnpm install
+bun install
+bun run dev        # http://localhost:3000
+bun run lint       # Biome
+bun run typecheck
+bun run build
 ```
 
-## Development Server
+`NUXT_PUBLIC_SITE_URL` sets the site URL used for canonical links and share images (see `.env.example`). On Netlify the deploy's own URL is used.
 
-Start the development server on `http://localhost:3000`:
+## Copy
 
-```bash
-pnpm dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-pnpm build
-```
-
-Locally preview production build:
-
-```bash
-pnpm preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
-
-## Renovate integration
-
-Install [Renovate GitHub app](https://github.com/apps/renovate/installations/select_target) on your repository and you are good to go.
+`.claude/agents/copy-humanizer.md` and `scripts/humanize_copy.py` keep the site's copy plain and check that an edit keeps every claim, link and number.
