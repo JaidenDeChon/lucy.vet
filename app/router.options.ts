@@ -1,13 +1,16 @@
 import type { RouterConfig } from '@nuxt/schema'
 import { START_LOCATION } from 'vue-router'
 
-// A hash link to another page (the footer's /features#scheduling, for
-// example) used to land in the wrong place the first time. Nuxt scrolls as
-// soon as the new page reports it has finished, but the lazy demos on
-// /features keep growing the page after that, and the smooth scroll from
-// html { scroll-behavior: smooth } is aimed at where the section was when it
-// started. These options wait for the page to stop changing height, then jump
-// straight to the section. Links within the same page keep the smooth scroll.
+// Scrolling between pages. Page changes play a blur transition (see
+// experimental.viewTransition in nuxt.config.ts and the page-blur keyframes in
+// main.css), so the new page should appear from its top, and a hash link to
+// another page (the footer's /features#scheduling, for example) should then
+// scroll smoothly down to its section.
+//
+// Nuxt's own default scrolls as soon as the new page reports it has finished,
+// but the lazy demos on /features keep growing the page after that, so the
+// scroll used to stop short of the section. These options wait for the page
+// to stop changing height first.
 
 /** How long the page's height must hold still before scrolling. */
 const STABLE_FOR_MS = 200
@@ -44,11 +47,10 @@ function scrollMarginTop(hash: string): number {
   try {
     const el = document.querySelector(hash)
     if (el) {
+      const page = getComputedStyle(document.documentElement)
       return (
-        Number.parseFloat(getComputedStyle(el).scrollMarginTop) +
-        Number.parseFloat(
-          getComputedStyle(document.documentElement).scrollPaddingTop
-        )
+        (Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0) +
+        (Number.parseFloat(page.scrollPaddingTop) || 0)
       )
     }
   } catch {
@@ -79,20 +81,24 @@ export default {
     if (from !== START_LOCATION) {
       const nuxtApp = useNuxtApp()
       await new Promise<void>((resolve) => {
-        nuxtApp.hooks.hookOnce('page:loading:end', () => resolve())
+        // page:finish is also when the blur transition captures the new page,
+        // so moving to the top here means the new page blurs in at its top
+        // rather than wherever the old page was scrolled to. Back and forward
+        // keep their saved position instead.
+        nuxtApp.hooks.hookOnce('page:finish', () => {
+          if (!savedPosition) {
+            window.scrollTo({ left: 0, top: 0, behavior: 'instant' })
+          }
+          resolve()
+        })
         setTimeout(resolve, MAX_WAIT_MS)
       })
     }
 
     if (savedPosition) return savedPosition
-    if (!to.hash) return { left: 0, top: 0 }
+    if (!to.hash) return { left: 0, top: 0, behavior: 'instant' }
 
-    // Show the new page from its top while its demos finish loading, rather
-    // than wherever the old page was scrolled to.
-    if (from !== START_LOCATION) {
-      window.scrollTo({ left: 0, top: 0, behavior: 'instant' })
-    }
     await waitForStableHeight()
-    return { el: to.hash, top: scrollMarginTop(to.hash), behavior: 'instant' }
+    return { el: to.hash, top: scrollMarginTop(to.hash), behavior: 'smooth' }
   }
 } satisfies RouterConfig

@@ -54,6 +54,14 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2024-07-11',
 
+  // Page changes blur the old page away and the new one in, using the
+  // browser's View Transitions API (keyframes in main.css). Nuxt skips it for
+  // people who ask for reduced motion, and browsers without the API simply
+  // change page.
+  experimental: {
+    viewTransition: true
+  },
+
   nitro: {
     prerender: {
       routes: ['/'],
