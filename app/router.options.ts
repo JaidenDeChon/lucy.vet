@@ -59,8 +59,7 @@ function scrollMarginTop(hash: string): number {
 
 export default {
   async scrollBehavior(to, from, savedPosition) {
-    const samePage =
-      to.path.replace(/\/$/, '') === from.path.replace(/\/$/, '')
+    const samePage = to.path.replace(/\/$/, '') === from.path.replace(/\/$/, '')
 
     if (samePage) {
       if (to.hash) {
