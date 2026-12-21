@@ -6,7 +6,10 @@ let runningTransition: Promise<void> | undefined
 
 /** Called by the plugin each time a page transition starts. */
 export function trackPageTransition(transition: ViewTransition) {
-  const finished = transition.finished.then(() => undefined, () => undefined)
+  const finished = transition.finished.then(
+    () => undefined,
+    () => undefined
+  )
   runningTransition = finished
   finished.then(() => {
     if (runningTransition === finished) runningTransition = undefined
