@@ -32,6 +32,11 @@ useSeoMeta({
       :features="section.features"
     >
       <LazyDemoCalendarPreview v-if="section.demo === 'calendar'" />
+      <LazyDemoPatientWorkspace v-else-if="section.demo === 'patient-workspace'" />
+      <LazyDemoClinicShowcase
+        v-else-if="section.demo === 'operations-showcase'"
+        :only="['billing', 'inventory']"
+      />
       <NuxtImg
         v-else-if="section.image"
         :src="section.image.src"

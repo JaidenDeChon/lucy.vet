@@ -44,7 +44,23 @@ export default defineNuxtConfig({
     }
   },
 
+  // The header's "Sign in" goes straight to the clinic app. These keep old
+  // links to the template's own login and sign-up forms working.
+  routeRules: {
+    '/login': { redirect: { to: 'https://app.lucy.vet', statusCode: 301 } },
+    '/signup': { redirect: { to: '/get-started', statusCode: 301 } },
+    '/sign-up': { redirect: { to: '/get-started', statusCode: 301 } }
+  },
+
   compatibilityDate: '2024-07-11',
+
+  // Page changes blur the old page away and the new one in, using the
+  // browser's View Transitions API (keyframes in main.css). Nuxt skips it for
+  // people who ask for reduced motion, and browsers without the API simply
+  // change page.
+  experimental: {
+    viewTransition: true
+  },
 
   nitro: {
     prerender: {

@@ -18,10 +18,10 @@ Paths are relative to the repo root, e.g. "content/0.index.yml" or
 The default queue puts the site chrome and the Vue files that carry copy on
 the home and pricing pages first, so a button or link has its final name
 before the content that refers to it is rewritten. Then come the three
-marketing content files, the auth pages and any other page or component that
-appears later, and last the docs in content/1.docs (sample docs from the
-Nuxt UI SaaS template, live at /docs). The marketing sweep (`--marketing`)
-is the same queue without the docs and the auth pages.
+marketing content files, the get-started page and any other page or
+component that appears later, and last the docs in content/1.docs (the Lucy
+VPMS docs, live at /docs). The marketing sweep (`--marketing`) is the same
+queue without the docs and the get-started page.
 
 Never queued: the demo components that replicate the product's screens
 (their labels mirror app.lucy.vet), template leftovers that nothing renders,
@@ -89,13 +89,13 @@ MARKETING_CONTENT = [
     "content/0.index.yml",
     "content/1.features.yml",
     "content/2.pricing.yml",
+    "content/3.get-started.yml",
 ]
-# Stub and template auth pages: reachable, but not part of the pitch.
+# Pages reachable from the pitch but not part of it. The template login and
+# sign-up forms are gone: /login now redirects to app.lucy.vet and /signup and
+# /sign-up redirect to /get-started (see routeRules in nuxt.config.ts).
 AUTH_PAGES = [
     "app/pages/get-started.vue",
-    "app/pages/sign-up.vue",
-    "app/pages/login.vue",
-    "app/pages/signup.vue",
 ]
 DOCS_DIR = "content/1.docs"
 
@@ -111,13 +111,10 @@ SKIP = {
     "app/components/demo/DemoUpcomingAppointments.vue",
     "app/components/HeroBackground.vue",
     "app/components/ImagePlaceholder.vue",
-    "app/components/PromotionalVideo.vue",
     "app/components/StarsBg.vue",
-    "app/components/TemplateMenu.vue",
     "app/components/content/PictureAndText.vue",
     "app/components/content/Pictures.vue",
     "app/components/OgImage/OgImageSaas.vue",
-    "app/pages/blog.vue",
     "app/pages/docs/index.vue",
     "app/pages/docs/[...slug].vue",
     "app/pages/features.vue",
@@ -295,6 +292,10 @@ YAML_PROSE = {
     "plans[].description", "plans[].button.label",
     "logos.title",
     "faq.title", "faq.description", "faq.items[].label", "faq.items[].content",
+    "links[].label",
+    "paths.title", "paths.description", "paths.items[].title", "paths.items[].description",
+    "explore.title", "explore.description",
+    "explore.items[].title", "explore.items[].description",
 }
 # Per-file exceptions. The home page headline is the brand line: it holds an
 # MDC span, and the share card in tools/share-preview repeats it.

@@ -1,15 +1,15 @@
 ---
 name: humanize-copy
-description: Run the copy-humanizer agent on a loop, one file at a time, so every sentence and label on the lucy.vet marketing site is checked against the humanizer skill and rewritten to sound human, and to make sense to a clinic owner, practice manager or vet seeing Lucy VPMS for the first time, without losing or adding a claim. Use when asked to humanize the site, clean up AI-sounding or salesy copy, UI text, feature cards, pricing copy or SEO descriptions, or run the humanizer loop. Optional args are a file path to do just that one, a number N to stop after N files, or `marketing` to skip the template docs and auth pages.
+description: Run the copy-humanizer agent on a loop, one file at a time, so every sentence and label on the lucy.vet marketing site is checked against the humanizer skill and rewritten to sound human, and to make sense to a clinic owner, practice manager or vet seeing Lucy VPMS for the first time, without losing or adding a claim. Use when asked to humanize the site, clean up AI-sounding or salesy copy, UI text, feature cards, pricing copy or SEO descriptions, or run the humanizer loop. Optional args are a file path to do just that one, a number N to stop after N files, or `marketing` to skip the docs and the get-started page.
 ---
 
 # Humanize copy on a loop
 
 Drives `.claude/agents/copy-humanizer.md` one file at a time. The agent takes the next item from `python3 scripts/humanize_copy.py next`, goes through it sentence by sentence with `.claude/skills/humanizer/SKILL.md`, verifies with `scripts/humanize_copy.py check`, `bun run lint` and `bun run typecheck` (plus `bun run build` for a content file), records the item in `.claude/humanized-copy.json`, and commits locally. This skill repeats that and pushes the results.
 
-The default queue walks the Vue files that carry copy on the marketing pages and the site chrome first (`AppHeader.vue`, `AppFooter.vue`, `AppLogo.vue`, `pages/index.vue`, the showcase and calendar preview, `pages/pricing.vue`, `app.vue`, `error.vue`), so every button and nav item has its final name before the content that refers to it is rewritten. Then come `content/0.index.yml`, `content/1.features.yml` and `content/2.pricing.yml`, then the auth pages, any page or component added since the list was written, and last the template docs in `content/1.docs/`. After every item is done once, an item whose content changed since it was humanized comes back into the queue.
+The default queue walks the Vue files that carry copy on the marketing pages and the site chrome first (`AppHeader.vue`, `AppFooter.vue`, `AppLogo.vue`, `pages/index.vue`, the showcase and calendar preview, `pages/pricing.vue`, `app.vue`, `error.vue`), so every button and nav item has its final name before the content that refers to it is rewritten. Then come `content/0.index.yml`, `content/1.features.yml` and `content/2.pricing.yml`, then `content/3.get-started.yml` and the get-started page, any page or component added since the list was written, and last the docs in `content/1.docs/`. After every item is done once, an item whose content changed since it was humanized comes back into the queue.
 
-The marketing sweep (`marketing`) uses `python3 scripts/humanize_copy.py next --marketing`: the same queue without the auth pages and the docs.
+The marketing sweep (`marketing`) uses `python3 scripts/humanize_copy.py next --marketing`: the same queue without the get-started page and the docs.
 
 ## Arguments
 

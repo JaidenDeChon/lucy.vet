@@ -23,6 +23,30 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Page changes (experimental.viewTransition in nuxt.config.ts): the old page
+   blurs away, then the new page blurs in. */
+::view-transition-old(root) {
+  animation: page-blur-out 0.2s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-blur-in 0.25s ease-out 0.2s both;
+}
+
+@keyframes page-blur-out {
+  to {
+    opacity: 0;
+    filter: blur(16px);
+  }
+}
+
+@keyframes page-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(16px);
+  }
+}
+
 /* Live product demos (app/components/demo/) replicate app.lucy.vet UI, which
    relies on a global pointer-cursor rule in that app's own CSS. Mirror it
    here, scoped to the demo widgets. */

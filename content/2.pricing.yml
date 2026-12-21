@@ -12,6 +12,7 @@ plans:
       year: $1000
     button:
       label: Get Started
+      to: /get-started
       color: neutral
       variant: subtle
     features:
@@ -27,6 +28,7 @@ plans:
     scale: true
     button:
       label: Get Started
+      to: /get-started
     features:
       - 50 GB Storage
       - 50 Staff Accounts
@@ -38,25 +40,27 @@ plans:
       year: $2000
     button:
       label: Get Started
+      to: /get-started
       color: neutral
       variant: subtle
     features:
       - 100+ GB Storage
       - Unlimited Staff Accounts
       - Full access to all features
+# The template's FAQ asked about cancelling, free trials, switching plans,
+# refunds and support. Those answers are not decided yet, so the questions were
+# left out rather than answered with guesses. Add them back once they are.
 faq:
   title: Frequently asked questions
-  description: Culpa consectetur dolor pariatur commodo aliqua amet tempor nisi enim deserunt elit cillum.
+  description: Answers to common questions about Lucy VPMS and its plans.
   items:
-    - label: Is this a secure service?
-      content: Qui sunt nostrud aliquip reprehenderit enim proident veniam magna aliquip velit occaecat eiusmod nisi deserunt sunt.
-    - label: How can I cancel my subscription?
-      content: Consectetur irure Lorem nostrud adipisicing aliqua mollit Lorem sit officia magna eiusmod cupidatat.
-    - label: How does the free trial work?
-      content: Quis officia commodo magna eu qui aliquip duis.
-    - label: Can I switch plans later?
-      content: Dolore irure ullamco dolore eu occaecat magna eiusmod dolor aliqua culpa labore.
-    - label: Do you offer refunds?
-      content: Duis mollit nostrud voluptate mollit Lorem dolore commodo veniam incididunt eiusmod.
-    - label: Do you offer support?
-      content: Aliqua sit nisi consequat pariatur Lorem minim irure qui.
+    - label: Can my clinic use Lucy VPMS today?
+      content: Lucy VPMS is in pre-alpha, so it is still being built and things will change. The Get started page explains where it stands and how to sign in.
+    - label: What is included in every plan?
+      content: Every plan includes full access to all features. The plans differ only in how much storage you get and how many staff accounts you can create.
+    - label: Is annual billing cheaper?
+      content: Yes. When you choose annual billing, you get 2 months free.
+    - label: Do I need to install anything?
+      content: No. Lucy VPMS runs in your web browser on any device, so there is no software to install or maintain, and you always have the latest version.
+    - label: How is my clinic's data protected?
+      content: Records are stored securely in the cloud. Each staff member signs in with their own account and has a role (front desk, vet tech, veterinarian or admin) that limits what they can see and change. Card details are entered through Stripe, and Lucy VPMS never stores full card numbers.

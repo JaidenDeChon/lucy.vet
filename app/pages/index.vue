@@ -22,6 +22,63 @@ const demoSectionTitle = computed(() =>
   ).trim()
 )
 
+// Hero photo of Lucy. The files in public/hero/ are resized from
+// public/lucy.png (1495x1576, about 3 MB), so the page never waits on an
+// image service to make them. It shows at most 320px wide on phones and 512px
+// on large screens, and the 1024px files cover 2x and 3x screens.
+const HERO_IMAGE_WIDTHS = [480, 640, 768, 1024] as const
+const heroImageSizes = '(min-width: 1024px) 512px, 320px'
+const heroImageSrcset = (format: 'avif' | 'webp') =>
+  HERO_IMAGE_WIDTHS.map((w) => `/hero/lucy-${w}.${format} ${w}w`).join(', ')
+
+useHead({
+  link: [
+    {
+      rel: 'preload',
+      as: 'image',
+      type: 'image/avif',
+      imagesrcset: heroImageSrcset('avif'),
+      imagesizes: heroImageSizes,
+      fetchpriority: 'high'
+    }
+  ]
+})
+
+// Every part of the hero blurs in from the same hidden state.
+const heroHidden = { scale: 1.1, opacity: 0, filter: 'blur(20px)' }
+const heroShown = { scale: 1, opacity: 1, filter: 'blur(0px)' }
+
+// Coming from another page, the hero waits for the page blur to finish so its
+// own animation isn't spent behind it. On a fresh load it starts on mount.
+const heroStarted = usePageTransitionFinished()
+
+const heroImage = useTemplateRef<HTMLImageElement>('heroImage')
+const heroImageLoaded = ref(false)
+const heroImageVisible = ref(false)
+const heroImageDelay = ref(0)
+let heroStartedAt = 0
+
+function onHeroImageLoad() {
+  heroImageLoaded.value = true
+}
+
+// Lucy's photo joins the hero in its usual place in the sequence when it has
+// loaded in time, and animates straight away when it arrives late.
+watch([heroStarted, heroImageLoaded], ([started, loaded]) => {
+  if (started && !heroStartedAt) heroStartedAt = performance.now()
+  if (!started || !loaded || heroImageVisible.value) return
+  const usualDelay = isVerticalLayout.value ? 0.1 : 0.4
+  const waited = (performance.now() - heroStartedAt) / 1000
+  heroImageDelay.value = Math.max(0, usualDelay - waited)
+  heroImageVisible.value = true
+})
+
+onMounted(() => {
+  // The prerendered page may finish loading the photo before Vue hydrates and
+  // starts listening for its load event.
+  if (heroImage.value?.complete) onHeroImageLoad()
+})
+
 const title = page.value?.seo?.title || page.value?.title
 const description = page.value?.seo?.description || page.value?.description
 
@@ -47,16 +104,8 @@ useSeoMeta({
 
       <template #title>
         <Motion
-          :initial="{
-            scale: 1.1,
-            opacity: 0,
-            filter: 'blur(20px)'
-          }"
-          :animate="{
-            scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)'
-          }"
+          :initial="heroHidden"
+          :animate="heroStarted ? heroShown : heroHidden"
           :transition="{
             duration: 0.6,
             delay: isVerticalLayout ? 0.3 : 0.2
@@ -71,16 +120,8 @@ useSeoMeta({
 
       <template #description>
         <Motion
-          :initial="{
-            scale: 1.1,
-            opacity: 0,
-            filter: 'blur(20px)'
-          }"
-          :animate="{
-            scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)'
-          }"
+          :initial="heroHidden"
+          :animate="heroStarted ? heroShown : heroHidden"
           :transition="{
             duration: 0.6,
             delay: isVerticalLayout ? 0.3 : 0.2
@@ -92,16 +133,8 @@ useSeoMeta({
 
       <template #headline>
         <Motion
-          :initial="{
-            scale: 1.1,
-            opacity: 0,
-            filter: 'blur(20px)'
-          }"
-          :animate="{
-            scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)'
-          }"
+          :initial="heroHidden"
+          :animate="heroStarted ? heroShown : heroHidden"
           :transition="{
             duration: 0.6,
             delay: isVerticalLayout ? 0.2 : 0.1
@@ -121,16 +154,8 @@ useSeoMeta({
         <Motion
           v-for="(link, index) in page.hero.links"
           :key="index"
-          :initial="{
-            scale: 1.1,
-            opacity: 0,
-            filter: 'blur(20px)'
-          }"
-          :animate="{
-            scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)'
-          }"
+          :initial="heroHidden"
+          :animate="heroStarted ? heroShown : heroHidden"
           :transition="{
             duration: 0.6,
             delay: 0.4
@@ -142,30 +167,41 @@ useSeoMeta({
         </Motion>
       </template>
 
+      <!-- Lucy stays hidden until her photo has loaded, so the blur-in plays on
+      the real image even when it lands after the rest of the hero. -->
       <Motion
-        class="order-first lg:order-last mt-"
-        :initial="{
-          scale: 1.1,
-          opacity: 0,
-          filter: 'blur(20px)'
-        }"
-        :animate="{
-          scale: 1,
-          opacity: 1,
-          filter: 'blur(0px)'
-        }"
+        class="order-first lg:order-last"
+        :initial="heroHidden"
+        :animate="heroImageVisible ? heroShown : heroHidden"
         :transition="{
           duration: 0.6,
-          delay: isVerticalLayout ? 0.1 : 0.4
+          delay: heroImageDelay
         }"
       >
-        <NuxtPicture
-          src="lucy.png"
-          format="webp"
-          width="1495"
-          height="1576"
-          :img-attrs="{ class: '-mt-12 mx-auto max-w-xs w-full lg:max-w-lg lg:-mt-16' }"
-        />
+        <picture>
+          <source
+            type="image/avif"
+            :srcset="heroImageSrcset('avif')"
+            :sizes="heroImageSizes"
+          >
+          <source
+            type="image/webp"
+            :srcset="heroImageSrcset('webp')"
+            :sizes="heroImageSizes"
+          >
+          <img
+            ref="heroImage"
+            src="/hero/lucy-640.webp"
+            alt="Lucy, a gray and white dog in a green tutu"
+            width="1024"
+            height="1079"
+            fetchpriority="high"
+            decoding="async"
+            class="-mt-12 mx-auto max-w-xs w-full h-auto lg:max-w-lg lg:-mt-16"
+            @load="onHeroImageLoad"
+            @error="onHeroImageLoad"
+          >
+        </picture>
       </Motion>
     </UPageHero>
 
