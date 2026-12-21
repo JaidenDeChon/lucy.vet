@@ -44,28 +44,39 @@ useHead({
   ]
 })
 
-const heroImageHidden = { scale: 1.1, opacity: 0, filter: 'blur(20px)' }
-const heroImageShown = { scale: 1, opacity: 1, filter: 'blur(0px)' }
-const heroImage = useTemplateRef<HTMLImageElement>('heroImage')
-const heroImageReady = ref(false)
-const heroImageDelay = ref(0)
-let heroMountedAt = 0
+// Every part of the hero blurs in from the same hidden state.
+const heroHidden = { scale: 1.1, opacity: 0, filter: 'blur(20px)' }
+const heroShown = { scale: 1, opacity: 1, filter: 'blur(0px)' }
 
-// Keep the photo's usual place in the hero's sequence when it is already
-// there, and play its animation straight away when it arrives late.
-function showHeroImage() {
-  if (heroImageReady.value) return
-  const usualDelay = isVerticalLayout.value ? 0.1 : 0.4
-  const waited = heroMountedAt ? (performance.now() - heroMountedAt) / 1000 : 0
-  heroImageDelay.value = Math.max(0, usualDelay - waited)
-  heroImageReady.value = true
+// Coming from another page, the hero waits for the page blur to finish so its
+// own animation isn't spent behind it. On a fresh load it starts on mount.
+const heroStarted = usePageTransitionFinished()
+
+const heroImage = useTemplateRef<HTMLImageElement>('heroImage')
+const heroImageLoaded = ref(false)
+const heroImageVisible = ref(false)
+const heroImageDelay = ref(0)
+let heroStartedAt = 0
+
+function onHeroImageLoad() {
+  heroImageLoaded.value = true
 }
 
+// Lucy's photo joins the hero in its usual place in the sequence when it has
+// loaded in time, and animates straight away when it arrives late.
+watch([heroStarted, heroImageLoaded], ([started, loaded]) => {
+  if (started && !heroStartedAt) heroStartedAt = performance.now()
+  if (!started || !loaded || heroImageVisible.value) return
+  const usualDelay = isVerticalLayout.value ? 0.1 : 0.4
+  const waited = (performance.now() - heroStartedAt) / 1000
+  heroImageDelay.value = Math.max(0, usualDelay - waited)
+  heroImageVisible.value = true
+})
+
 onMounted(() => {
-  heroMountedAt = performance.now()
   // The prerendered page may finish loading the photo before Vue hydrates and
   // starts listening for its load event.
-  if (heroImage.value?.complete) showHeroImage()
+  if (heroImage.value?.complete) onHeroImageLoad()
 })
 
 const title = page.value?.seo?.title || page.value?.title
@@ -93,16 +104,8 @@ useSeoMeta({
 
       <template #title>
         <Motion
-          :initial="{
-            scale: 1.1,
-            opacity: 0,
-            filter: 'blur(20px)'
-          }"
-          :animate="{
-            scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)'
-          }"
+          :initial="heroHidden"
+          :animate="heroStarted ? heroShown : heroHidden"
           :transition="{
             duration: 0.6,
             delay: isVerticalLayout ? 0.3 : 0.2
@@ -117,16 +120,8 @@ useSeoMeta({
 
       <template #description>
         <Motion
-          :initial="{
-            scale: 1.1,
-            opacity: 0,
-            filter: 'blur(20px)'
-          }"
-          :animate="{
-            scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)'
-          }"
+          :initial="heroHidden"
+          :animate="heroStarted ? heroShown : heroHidden"
           :transition="{
             duration: 0.6,
             delay: isVerticalLayout ? 0.3 : 0.2
@@ -138,16 +133,8 @@ useSeoMeta({
 
       <template #headline>
         <Motion
-          :initial="{
-            scale: 1.1,
-            opacity: 0,
-            filter: 'blur(20px)'
-          }"
-          :animate="{
-            scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)'
-          }"
+          :initial="heroHidden"
+          :animate="heroStarted ? heroShown : heroHidden"
           :transition="{
             duration: 0.6,
             delay: isVerticalLayout ? 0.2 : 0.1
@@ -167,16 +154,8 @@ useSeoMeta({
         <Motion
           v-for="(link, index) in page.hero.links"
           :key="index"
-          :initial="{
-            scale: 1.1,
-            opacity: 0,
-            filter: 'blur(20px)'
-          }"
-          :animate="{
-            scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)'
-          }"
+          :initial="heroHidden"
+          :animate="heroStarted ? heroShown : heroHidden"
           :transition="{
             duration: 0.6,
             delay: 0.4
@@ -192,8 +171,8 @@ useSeoMeta({
       the real image even when it lands after the rest of the hero. -->
       <Motion
         class="order-first lg:order-last"
-        :initial="heroImageHidden"
-        :animate="heroImageReady ? heroImageShown : heroImageHidden"
+        :initial="heroHidden"
+        :animate="heroImageVisible ? heroShown : heroHidden"
         :transition="{
           duration: 0.6,
           delay: heroImageDelay
@@ -219,8 +198,8 @@ useSeoMeta({
             fetchpriority="high"
             decoding="async"
             class="-mt-12 mx-auto max-w-xs w-full h-auto lg:max-w-lg lg:-mt-16"
-            @load="showHeroImage"
-            @error="showHeroImage"
+            @load="onHeroImageLoad"
+            @error="onHeroImageLoad"
           >
         </picture>
       </Motion>
