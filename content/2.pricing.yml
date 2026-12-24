@@ -23,7 +23,7 @@ plans:
 # trial answer doesn't state one.
 faq:
   title: Frequently asked questions
-  description: Answers to common questions about Lucy VPMS and its plans.
+  description: Answers to common questions about Lucy VPMS and its price.
   items:
     - label: Can my clinic use Lucy VPMS today?
       content: Lucy VPMS is in pre-alpha, so it is still being built and things will change. The Get started page explains where it stands and how to sign in.

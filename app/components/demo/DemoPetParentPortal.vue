@@ -16,7 +16,7 @@ const TABS: { key: PortalTab; label: string; icon: string }[] = [
 const INVOICES = [
   {
     number: 'INV-2026-0012',
-    period: 'Jun 1, 2026 – Jun 30, 2026',
+    period: 'Jun 1 – Jun 30, 2026',
     total: '$65.00'
   }
 ]
@@ -66,14 +66,14 @@ const activeTab = ref<PortalTab>('home')
       </div>
 
       <div
-        class="min-h-0 flex-1 overflow-y-auto"
+        class="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]"
         tabindex="0"
         role="region"
         aria-label="Pet parent portal preview"
       >
-        <div class="mx-auto flex max-w-md flex-col gap-4 p-4">
+        <div class="mx-auto flex max-w-md flex-col gap-3 p-3">
           <template v-if="activeTab === 'home'">
-            <UCard variant="subtle" :ui="{ body: 'p-4 sm:p-4 flex flex-col gap-3' }">
+            <UCard variant="subtle" :ui="{ body: 'p-3 sm:p-3 flex flex-col gap-2' }">
               <p class="text-sm font-semibold text-highlighted">
                 Invoices
               </p>
@@ -90,28 +90,27 @@ const activeTab = ref<PortalTab>('home')
                     Sent
                   </UBadge>
                 </div>
-                <dl class="mt-2 grid grid-cols-[1fr_auto] gap-3 text-xs">
-                  <div>
-                    <dt class="text-muted">
-                      Billing period
-                    </dt>
-                    <dd>{{ invoice.period }}</dd>
-                  </div>
-                  <div>
-                    <dt class="text-muted">
-                      Total
-                    </dt>
-                    <dd>{{ invoice.total }}</dd>
-                  </div>
-                </dl>
-                <div class="mt-3 flex flex-wrap gap-2">
-                  <UButton size="xs" variant="soft" label="View" />
+                <div class="mt-1 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                  <dl class="flex gap-4 text-xs">
+                    <div>
+                      <dt class="text-muted">
+                        Billing period
+                      </dt>
+                      <dd>{{ invoice.period }}</dd>
+                    </div>
+                    <div>
+                      <dt class="text-muted">
+                        Total
+                      </dt>
+                      <dd>{{ invoice.total }}</dd>
+                    </div>
+                  </dl>
                   <UButton size="xs" variant="soft" label="Download PDF" />
                 </div>
               </div>
             </UCard>
 
-            <UCard variant="subtle" :ui="{ body: 'p-4 sm:p-4 flex flex-col gap-3' }">
+            <UCard variant="subtle" :ui="{ body: 'p-3 sm:p-3 flex flex-col gap-2' }">
               <p class="text-sm font-semibold text-highlighted">
                 Notes from your clinic
               </p>
