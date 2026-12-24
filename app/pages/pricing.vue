@@ -25,6 +25,20 @@ const items = ref([
     value: '1'
   }
 ])
+
+const ITALIC_TEXT = /(\*[^*]+\*)/
+
+/** Splits an FAQ answer so that text between *asterisks* can show in italics. */
+function splitItalics(answer: string) {
+  return answer
+    .split(ITALIC_TEXT)
+    .filter(Boolean)
+    .map((text) =>
+      ITALIC_TEXT.test(text)
+        ? { text: text.slice(1, -1), isItalic: true }
+        : { text, isItalic: false }
+    )
+}
 </script>
 
 <template>
@@ -75,7 +89,17 @@ const items = ref([
           trigger: 'text-base text-highlighted',
           body: 'text-base text-muted'
         }"
-      />
+      >
+        <template #body="{ item }">
+          <template
+            v-for="(part, index) in splitItalics(item.content)"
+            :key="index"
+          >
+            <em v-if="part.isItalic">{{ part.text }}</em>
+            <template v-else>{{ part.text }}</template>
+          </template>
+        </template>
+      </UAccordion>
     </UPageSection>
   </div>
 </template>

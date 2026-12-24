@@ -18,9 +18,9 @@ plans:
       - One price per clinic, not per vet
       - Unlimited staff accounts
       - Full access to all features
-# The template's FAQ also asked about support. That answer is decided but waits
-# on the email address it should show. The trial's length is not decided, so the
-# trial answer doesn't state one.
+# In an answer, text between *asterisks* shows in italics.
+# The support answer needs its email address in place of [coming soon]. The
+# trial's length is not decided, so the trial answer doesn't state one.
 faq:
   title: Frequently asked questions
   description: Answers to common questions about Lucy VPMS and its price.
@@ -35,6 +35,8 @@ faq:
       content: Yes. When you choose annual billing, you get 2 months free.
     - label: Can I cancel anytime?
       content: Yes. There's no contract. If you cancel, you keep Lucy VPMS until the end of the period you've already paid for, with no partial refunds.
+    - label: How do I get support?
+      content: Support is by email at *[coming soon]*, with a reply within one business day.
     - label: Do I need to install anything?
       content: No. Lucy VPMS runs in your web browser on any device, so there is no software to install or maintain, and you always have the latest version.
     - label: How is my clinic's data protected?
