@@ -1,66 +1,43 @@
-title: A plan for every practice
-description: Our plans are designed to meet the requirements of both small and large veterinary practices. Get the right plan that suits your clinic. Get 2 months free when you choose annual billing.
+title: One plan for every practice
+description: Lucy VPMS is $99 a month for your whole clinic, not per vet. Get 2 months free when you choose annual billing.
 seo:
   title: Pricing
-  description: Choose the plan that's right for you.
+  description: Lucy VPMS is $99 a month per clinic, or $990 a year, with full access to all features and unlimited staff accounts.
 navigation.icon: i-lucide-credit-card
 plans:
-  - title: Basic
-    description: A basic plan for small veterinary practices.
+  - title: Lucy VPMS
+    description: Everything in Lucy VPMS, at one flat price per clinic.
     price:
-      month: $100
-      year: $1000
-    button:
-      label: Get Started
-      to: /get-started
-      color: neutral
-      variant: subtle
-    features:
-      - 10 GB Storage
-      - 10 Staff Accounts
-      - Full access to all features
-  - title: Standard
-    description: A standard plan for growing veterinary practices.
-    price:
-      month: $150
-      year: $1500
+      month: $99
+      year: $990
     highlight: true
-    scale: true
     button:
       label: Get Started
       to: /get-started
     features:
-      - 50 GB Storage
-      - 50 Staff Accounts
+      - One price per clinic, not per vet
+      - Unlimited staff accounts
       - Full access to all features
-  - title: Premium
-    description: A premium plan for large veterinary practices and hospitals.
-    price:
-      month: $200
-      year: $2000
-    button:
-      label: Get Started
-      to: /get-started
-      color: neutral
-      variant: subtle
-    features:
-      - 100+ GB Storage
-      - Unlimited Staff Accounts
-      - Full access to all features
-# The template's FAQ asked about cancelling, free trials, switching plans,
-# refunds and support. Those answers are not decided yet, so the questions were
-# left out rather than answered with guesses. Add them back once they are.
+# In an answer, text between *asterisks* shows in italics.
+# The support answer needs its email address in place of [coming soon]. The
+# trial's length is not decided, so the trial answer doesn't state one.
 faq:
   title: Frequently asked questions
-  description: Answers to common questions about Lucy VPMS and its plans.
+  description: Answers to common questions about Lucy VPMS and its price.
   items:
     - label: Can my clinic use Lucy VPMS today?
       content: Lucy VPMS is in pre-alpha, so it is still being built and things will change. The Get started page explains where it stands and how to sign in.
-    - label: What is included in every plan?
-      content: Every plan includes full access to all features. The plans differ only in how much storage you get and how many staff accounts you can create.
+    - label: Can my clinic try Lucy VPMS first?
+      content: Yes. We start with a guided demo for your team. Then your clinic gets a trial period, and we move your existing records into Lucy VPMS for you, using AI to map the data from your current system onto Lucy's.
+    - label: What does the price include?
+      content: Full access to all features and unlimited staff accounts. The price is per clinic, not per vet.
     - label: Is annual billing cheaper?
       content: Yes. When you choose annual billing, you get 2 months free.
+    - label: Can I cancel anytime?
+      content: Yes. There's no contract. If you cancel, you keep Lucy VPMS until the end of the period you've already paid for, with no partial refunds.
+    - label: How do I get support?
+      content: Support is by email at *[coming soon]*, with a reply within one business day.
     - label: Do I need to install anything?
       content: No. Lucy VPMS runs in your web browser on any device, so there is no software to install or maintain, and you always have the latest version.
     - label: How is my clinic's data protected?
-      content: Records are stored securely in the cloud. Each staff member signs in with their own account and has a role (front desk, vet tech, veterinarian or admin) that limits what they can see and change. Card details are entered through Stripe, and Lucy VPMS never stores full card numbers.
+      content: Records are stored securely in the cloud. Each staff member signs in with their own account and has a role (front desk, vet tech, veterinarian or admin) that limits what they can see and change. Card details are entered through Stripe, and Lucy VPMS never stores full card numbers. Each clinic can only see its own records. Your data is encrypted while it's stored and while it's being sent. Notes stay private to your clinic unless your staff choose to share them with a pet parent.
