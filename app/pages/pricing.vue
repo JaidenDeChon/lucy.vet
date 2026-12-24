@@ -50,7 +50,7 @@ const items = ref([
     </UPageHero>
 
     <UContainer>
-      <UPricingPlans scale>
+      <UPricingPlans class="max-w-md mx-auto">
         <UPricingPlan
           v-for="(plan, index) in page.plans"
           :key="index"

@@ -37,6 +37,9 @@ useSeoMeta({
         v-else-if="section.demo === 'operations-showcase'"
         :only="['billing', 'inventory']"
       />
+      <LazyDemoPetParentPortal
+        v-else-if="section.demo === 'pet-parent-portal'"
+      />
       <NuxtImg
         v-else-if="section.image"
         :src="section.image.src"

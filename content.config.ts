@@ -114,6 +114,9 @@ export const collections = {
       paths: createBaseSchema().extend({
         items: z.array(createCardSchema())
       }),
+      join: createBaseSchema().extend({
+        id: z.string().nonempty()
+      }),
       explore: createBaseSchema().extend({
         items: z.array(createCardSchema())
       })
