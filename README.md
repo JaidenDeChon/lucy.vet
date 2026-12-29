@@ -10,8 +10,9 @@ Built with [Nuxt](https://nuxt.com), [Nuxt UI](https://ui.nuxt.com) and [Nuxt Co
 | --- | --- |
 | `content/0.index.yml` | Home page copy |
 | `content/1.features.yml` | Features page copy |
-| `content/2.pricing.yml` | Plans, prices and the pricing FAQ |
+| `content/2.pricing.yml` | The plan, its price and the pricing FAQ |
 | `content/3.get-started.yml` | Get started page copy |
+| `public/join-request-form.html` | The static copy of the "Ask to join" form that Netlify Forms reads at deploy time. Its field names must match `app/components/JoinRequestForm.vue`. |
 | `content/1.docs/` | The docs at `/docs` |
 | `content.config.ts` | The schema each content file must match |
 | `app/pages/` | One Vue page per route |
@@ -36,6 +37,10 @@ bun run build
 ```
 
 `NUXT_PUBLIC_SITE_URL` sets the site URL used for canonical links and share images (see `.env.example`). On Netlify the deploy's own URL is used.
+
+## Join requests
+
+The form on `/get-started` posts to [Netlify Forms](https://docs.netlify.com/manage/forms/setup/), so there is no server code or API key. In the Netlify project, turn on **Forms > Enable form detection** before a deploy, then add an email notification for the `join-request` form. Until detection is on, requests are not saved.
 
 ## Copy
 

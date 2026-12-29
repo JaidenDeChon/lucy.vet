@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>Join request form</title>
+  </head>
+  <body>
+    <!-- Netlify Forms finds forms by scanning static HTML at deploy time. This
+         copy registers the form; people fill in
+         app/components/JoinRequestForm.vue, which posts here. Keep the form
+         name and field names the same in both files. -->
+    <form name="join-request" method="POST" data-netlify="true" netlify-honeypot="website" hidden>
+      <input type="text" name="name">
+      <input type="text" name="clinic">
+      <input type="email" name="email">
+      <textarea name="note"></textarea>
+      <input type="text" name="website">
+    </form>
+  </body>
+</html>

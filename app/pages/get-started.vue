@@ -52,6 +52,16 @@ useSeoMeta({
     <USeparator />
 
     <UPageSection
+      :id="page.join.id"
+      :title="page.join.title"
+      :description="page.join.description"
+    >
+      <JoinRequestForm class="w-full max-w-xl mx-auto" />
+    </UPageSection>
+
+    <USeparator />
+
+    <UPageSection
       :title="page.explore.title"
       :description="page.explore.description"
     >

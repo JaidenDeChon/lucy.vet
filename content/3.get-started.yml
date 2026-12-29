@@ -26,21 +26,24 @@ paths:
     - title: My clinic uses Lucy, but I don't have an account
       description: Ask your clinic's administrator to add you. Administrators add staff and choose each person's role from Clinic Settings.
       icon: i-lucide-user-plus
-    # TODO(Jaiden): say how a new clinic can ask to join the pre-alpha (an
-    # email address, a form or a waitlist) and link it from this card.
     - title: I want Lucy VPMS for my clinic
-      description: New clinics can't sign up on this site yet while Lucy VPMS is in pre-alpha. Check back here for updates.
+      description: Send us a short request to join the pre-alpha. We'll email you back to book a guided demo.
       icon: i-lucide-hospital
+      to: /get-started#join
+join:
+  id: join
+  title: Ask to join the pre-alpha
+  description: Tell us who you are and where you work. We'll email you back to book a guided demo for your clinic.
 explore:
   title: Learn more before you start
-  description: See what Lucy VPMS does, compare the plans and read how it works.
+  description: See what Lucy VPMS does, check the price and read how it works.
   items:
     - title: Features
       description: Scheduling, medical records, billing, inventory and pet parent access, section by section.
       icon: i-lucide-sparkles
       to: /features
     - title: Pricing
-      description: Three plans with full access to all features. They differ in storage and staff accounts.
+      description: One flat price per clinic, with full access to all features and unlimited staff accounts.
       icon: i-lucide-credit-card
       to: /pricing
     - title: Docs

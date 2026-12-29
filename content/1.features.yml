@@ -52,16 +52,17 @@ sections:
         icon: i-lucide-message-square-heart
   - id: parents
     title: Engage pet parents with tools that fit their needs
-    description: Pet parents can easily access their pet's health information, manage appointments, and pay invoices in one place.
+    description: Pet parents see their invoices, the notes your clinic shares with them and their contact details in one simple place.
     orientation: horizontal
     reverse: true
+    demo: pet-parent-portal
     features:
-      - name: Unified patient timelines
-        description: Comprehensive timelines that bring together medical history, treatments, and communications in one place.
-        icon: i-lucide-file-heart
-      - name: Easy sign-in
-        description: Simple and secure sign-in process for parents to access their pet's information.
-        icon: i-lucide-log-in
-      - name: Secure cloud access
-        description: Parents can access and export their pet's records from any device without needing to call.
-        icon: i-lucide-cloud
+      - name: Invoices to view and download
+        description: Pet parents can open an invoice or save it as a PDF from any device.
+        icon: i-lucide-receipt-text
+      - name: Notes your staff choose to share
+        description: Notes are private to your clinic by default. Staff can share the ones a pet parent should see.
+        icon: i-lucide-notebook-pen
+      - name: Contact details they keep current
+        description: Pet parents can update their own name, email, phone number and address.
+        icon: i-lucide-contact
