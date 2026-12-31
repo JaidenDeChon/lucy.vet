@@ -6,19 +6,12 @@ const { data: page } = await useAsyncData('index', () =>
 const isVerticalLayout = useMediaQuery('(max-width: 1023px)')
 type IndexPageContentExtras = {
   hero?: { badge?: { label?: string } }
-  demo?: { title?: string }
 }
 
 const heroBadgeLabel = computed(() =>
   (
     (page.value as unknown as IndexPageContentExtras | null)?.hero?.badge
       ?.label ?? ''
-  ).trim()
-)
-const demoSectionTitle = computed(() =>
-  (
-    (page.value as unknown as IndexPageContentExtras | null)?.demo?.title ??
-    'Watch the demo'
   ).trim()
 )
 
@@ -206,14 +199,9 @@ useSeoMeta({
     </UPageHero>
 
     <UPageSection
-      id="watch-the-demo"
-      :title="demoSectionTitle"
-    >
-      <ImagePlaceholder />
-    </UPageSection>
-
-    <UPageSection
       v-for="(section, index) in page.sections"
+      :id="section.id"
+      class="scroll-mt-(--ui-header-height)"
       :key="index"
       :title="section.title"
       :description="section.description"

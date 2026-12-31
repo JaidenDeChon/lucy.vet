@@ -1,16 +1,26 @@
 <script setup lang="ts">
 /**
  * Live replica of the Lucy app's pet parent portal (/portal): two tabs over a
- * single column of cards, like the app's settings pages. Home shows invoices
- * and the notes a clinic has shared; Settings shows contact details. The
- * column scrolls inside the DemoCanvas card. All data is hardcoded demo
- * content, and the invoice buttons and Sign Out are inert.
+ * single column of cards, like the app's settings pages. Home shows upcoming
+ * visits, invoices and the notes a clinic has shared; Settings shows contact
+ * details. The column scrolls inside the DemoCanvas card. All data is hardcoded
+ * demo content, and the invoice buttons and Sign Out are inert.
  */
 type PortalTab = 'home' | 'settings'
 
 const TABS: { key: PortalTab; label: string; icon: string }[] = [
   { key: 'home', label: 'Home', icon: 'i-lucide-house' },
   { key: 'settings', label: 'Settings', icon: 'i-lucide-settings-2' }
+]
+
+const UPCOMING_VISITS = [
+  {
+    id: 'visit-waffles',
+    day: 'Friday, July 10, 2026',
+    time: '9:30 AM',
+    pet: 'Waffles',
+    type: 'Follow-up'
+  }
 ]
 
 const INVOICES = [
@@ -36,6 +46,8 @@ const CONTACT_DETAILS = [
   { label: 'Email Address', value: 'jordan@example.com' },
   { label: 'Phone Number', value: '(555) 010-0142' }
 ]
+
+const HOME_CARD_UI = { body: 'p-3 sm:p-3 flex flex-col gap-2' }
 
 const activeTab = ref<PortalTab>('home')
 </script>
@@ -66,14 +78,38 @@ const activeTab = ref<PortalTab>('home')
       </div>
 
       <div
-        class="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]"
+        class="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         tabindex="0"
         role="region"
         aria-label="Pet parent portal preview"
       >
         <div class="mx-auto flex max-w-md flex-col gap-3 p-3">
           <template v-if="activeTab === 'home'">
-            <UCard variant="subtle" :ui="{ body: 'p-3 sm:p-3 flex flex-col gap-2' }">
+            <UCard variant="subtle" :ui="HOME_CARD_UI">
+              <p class="text-sm font-semibold text-highlighted">
+                Upcoming visits
+              </p>
+              <div
+                v-for="visit in UPCOMING_VISITS"
+                :key="visit.id"
+                class="flex items-start justify-between gap-3 rounded-lg border border-default bg-default/70 p-3"
+              >
+                <div class="text-sm">
+                  <p class="font-semibold text-highlighted">
+                    {{ visit.day }}
+                  </p>
+                  <p>{{ visit.time }}</p>
+                  <p class="text-muted">
+                    {{ visit.pet }}
+                  </p>
+                </div>
+                <UBadge color="neutral" variant="soft">
+                  {{ visit.type }}
+                </UBadge>
+              </div>
+            </UCard>
+
+            <UCard variant="subtle" :ui="HOME_CARD_UI">
               <p class="text-sm font-semibold text-highlighted">
                 Invoices
               </p>
@@ -110,7 +146,7 @@ const activeTab = ref<PortalTab>('home')
               </div>
             </UCard>
 
-            <UCard variant="subtle" :ui="{ body: 'p-3 sm:p-3 flex flex-col gap-2' }">
+            <UCard variant="subtle" :ui="HOME_CARD_UI">
               <p class="text-sm font-semibold text-highlighted">
                 Notes from your clinic
               </p>

@@ -53,6 +53,7 @@ useSeoMeta({
 
     <UPageSection
       :id="page.join.id"
+      class="scroll-mt-(--ui-header-height)"
       :title="page.join.title"
       :description="page.join.description"
     >

@@ -26,7 +26,6 @@ interface DemoPet {
   dobInput: string
   dobLabel: string
   hasAppointmentToday: boolean
-  imageUrl: string
 }
 
 interface DemoTab {
@@ -61,14 +60,6 @@ interface DemoCommunication {
   summary: string
   dateLabel: string
   loggedBy: string
-}
-
-interface DemoPaymentMethod {
-  id: string
-  maskedNumber: string
-  cardholder: string
-  expiry: string
-  expired: boolean
 }
 
 interface DemoLedgerEvent {
@@ -109,8 +100,7 @@ const pets: DemoPet[] = [
     weightKg: 29.5,
     dobInput: '2022-03-14',
     dobLabel: '3/14/2022',
-    hasAppointmentToday: true,
-    imageUrl: '/demo/pets/biscuit.jpg'
+    hasAppointmentToday: true
   },
   {
     id: 'clementine',
@@ -124,8 +114,7 @@ const pets: DemoPet[] = [
     weightKg: 3.8,
     dobInput: '2023-05-02',
     dobLabel: '5/2/2023',
-    hasAppointmentToday: false,
-    imageUrl: '/demo/pets/mochi.jpg'
+    hasAppointmentToday: false
   },
   {
     id: 'waffles',
@@ -139,8 +128,7 @@ const pets: DemoPet[] = [
     weightKg: 12.8,
     dobInput: '2024-01-20',
     dobLabel: '1/20/2024',
-    hasAppointmentToday: false,
-    imageUrl: '/demo/pets/waffles.jpg'
+    hasAppointmentToday: false
   }
 ]
 
@@ -257,7 +245,7 @@ const ledgerEvents: DemoLedgerEvent[] = [
   {
     id: 'l2',
     typeLabel: 'Payment Recorded',
-    title: 'Visa •••• 4242',
+    title: MANUAL_PAYMENT_LABEL,
     dateLabel: 'Apr 2, 2026, 10:12 AM',
     pastDue: false,
     deltaLabel: '-$85.00',
@@ -271,23 +259,6 @@ const ledgerEvents: DemoLedgerEvent[] = [
     pastDue: false,
     deltaLabel: '+$85.00',
     runningLabel: 'Running $85.00'
-  }
-]
-
-const paymentMethods: DemoPaymentMethod[] = [
-  {
-    id: 'pm1',
-    maskedNumber: '•••• •••• •••• 4242',
-    cardholder: 'Maria Santos',
-    expiry: '04/27',
-    expired: false
-  },
-  {
-    id: 'pm2',
-    maskedNumber: '•••• •••• •••• 8810',
-    cardholder: 'Maria Santos',
-    expiry: '11/25',
-    expired: true
   }
 ]
 
@@ -409,7 +380,7 @@ function onPanelClose() {
             @click="selectPet(pet.id)"
           >
             <div class="flex items-center gap-4">
-              <UAvatar :src="pet.imageUrl" :alt="pet.name" size="lg" icon="i-lucide-paw-print" />
+              <UAvatar :alt="pet.name" size="lg" icon="i-lucide-paw-print" />
               <div class="flex flex-col items-start">
                 <div class="text-md flex flex-wrap items-center gap-1">
                   <span :class="pet.id === selectedPetId ? 'font-bold' : 'font-medium'">{{ pet.name }}</span>
@@ -505,7 +476,6 @@ function onPanelClose() {
           <div v-if="selectedPet" class="form-template">
             <div class="flex flex-col gap-6 p-6">
               <UAvatar
-                :src="selectedPet.imageUrl"
                 :alt="selectedPet.name"
                 size="3xl"
                 class="mx-auto h-32 w-32 rounded-full object-cover text-3xl"
@@ -766,56 +736,6 @@ function onPanelClose() {
                             </div>
                           </div>
                         </UPageCard>
-                      </div>
-                    </section>
-
-                    <section class="border-t border-t-default px-6 py-4">
-                      <div class="mb-3 flex items-center justify-between gap-3">
-                        <h3 class="text-xs font-semibold uppercase tracking-wide text-muted">Payment Methods</h3>
-                        <UButton
-                          icon="i-lucide-plus"
-                          label="Payment Method"
-                          color="primary"
-                          variant="soft"
-                          size="xs"
-                          class="cursor-pointer"
-                        />
-                      </div>
-                      <div class="overflow-x-auto">
-                        <table class="w-full text-xs">
-                          <thead>
-                            <tr class="text-muted">
-                              <th class="w-8 py-1.5 pr-3 text-left"></th>
-                              <th class="py-1.5 pr-3 text-left font-medium">Number</th>
-                              <th class="py-1.5 pr-3 text-left font-medium">Cardholder</th>
-                              <th class="py-1.5 text-left font-medium">Expires</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr
-                              v-for="method in paymentMethods"
-                              :key="method.id"
-                              class="border-b border-b-default transition-colors last:border-0 hover:bg-elevated/50"
-                            >
-                              <td class="py-2 pr-3">
-                                <UIcon name="i-lucide-credit-card" class="text-base text-muted" />
-                              </td>
-                              <td class="whitespace-nowrap py-2 pr-3 font-mono tabular-nums">
-                                {{ method.maskedNumber }}
-                                <UBadge
-                                  v-if="method.expired"
-                                  label="Expired"
-                                  color="error"
-                                  variant="soft"
-                                  size="xs"
-                                  class="ml-1.5"
-                                />
-                              </td>
-                              <td class="max-w-28 truncate py-2 pr-3 text-muted">{{ method.cardholder }}</td>
-                              <td class="py-2 tabular-nums text-muted">{{ method.expiry }}</td>
-                            </tr>
-                          </tbody>
-                        </table>
                       </div>
                     </section>
 

@@ -46,6 +46,8 @@ const isSending = ref(false)
 const isSent = ref(false)
 const hasFailed = ref(false)
 
+const statusRegion = useTemplateRef<HTMLElement>('statusRegion')
+
 async function sendRequest({ data }: FormSubmitEvent<JoinRequest>) {
   isSending.value = true
   hasFailed.value = false
@@ -61,6 +63,9 @@ async function sendRequest({ data }: FormSubmitEvent<JoinRequest>) {
       }).toString()
     })
     isSent.value = true
+    // The focused submit button leaves with the form, so move focus to the news.
+    await nextTick()
+    statusRegion.value?.focus()
   } catch {
     hasFailed.value = true
   } finally {
@@ -71,18 +76,25 @@ async function sendRequest({ data }: FormSubmitEvent<JoinRequest>) {
 
 <template>
   <div>
-    <UAlert
-      v-if="isSent"
+    <!-- Always rendered, so screen readers notice when the message arrives. -->
+    <div
+      ref="statusRegion"
       role="status"
-      color="success"
-      variant="subtle"
-      icon="i-lucide-circle-check"
-      title="Request sent"
-      description="We'll email you back to book your guided demo."
-    />
+      tabindex="-1"
+      class="outline-none"
+    >
+      <UAlert
+        v-if="isSent"
+        color="success"
+        variant="subtle"
+        icon="i-lucide-circle-check"
+        title="Request sent"
+        description="We'll email you back to book your guided demo."
+      />
+    </div>
 
     <UPageCard
-      v-else
+      v-if="!isSent"
       variant="subtle"
     >
       <UForm

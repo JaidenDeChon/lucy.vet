@@ -11,17 +11,14 @@ import type { TableColumn } from '@nuxt/ui'
 interface DemoPet {
   id: string
   name: string
-  imageUrl: string
 }
-
-type AccountStanding = 'good' | 'past due' | 'delinquent' | 'suspended'
 
 interface DemoClient {
   id: string
   firstName: string
   lastName: string
   email: string
-  accountStanding: AccountStanding
+  phone: string
   pets: DemoPet[]
 }
 
@@ -34,26 +31,26 @@ const clients: DemoClient[] = [
     firstName: 'Ahmed',
     lastName: 'Khan',
     email: 'ahmed@cool.wow',
-    accountStanding: 'good',
-    pets: [{ id: 'p1', name: 'Biscuit', imageUrl: '/demo/pets/biscuit.jpg' }]
+    phone: '(555) 201-0111',
+    pets: [{ id: 'p1', name: 'Biscuit' }]
   },
   {
     id: 'c2',
     firstName: 'Harmen',
     lastName: 'Bos',
     email: 'harmen@cool.wow',
-    accountStanding: 'past due',
-    pets: [{ id: 'p2', name: 'Bruno', imageUrl: '/demo/pets/bruno.jpg' }]
+    phone: '(555) 201-0112',
+    pets: [{ id: 'p2', name: 'Bruno' }]
   },
   {
     id: 'c3',
     firstName: 'Mikey',
     lastName: 'Cruz',
     email: 'mikey@cool.wow',
-    accountStanding: 'good',
+    phone: '(555) 201-0113',
     pets: [
-      { id: 'p3', name: 'Miso', imageUrl: '/demo/pets/miso.jpg' },
-      { id: 'p4', name: 'Mochi', imageUrl: '/demo/pets/mochi.jpg' }
+      { id: 'p3', name: 'Miso' },
+      { id: 'p4', name: 'Mochi' }
     ]
   },
   {
@@ -61,26 +58,26 @@ const clients: DemoClient[] = [
     firstName: 'Tami',
     lastName: 'Wong',
     email: 'tami@cool.wow',
-    accountStanding: 'delinquent',
-    pets: [{ id: 'p5', name: 'Clover', imageUrl: '/demo/pets/clover.jpg' }]
+    phone: '(555) 201-0114',
+    pets: [{ id: 'p5', name: 'Clover' }]
   },
   {
     id: 'c5',
     firstName: 'Justin',
     lastName: 'Reed',
     email: 'justin@cool.wow',
-    accountStanding: 'good',
-    pets: [{ id: 'p6', name: 'Peanut', imageUrl: '/demo/pets/peanut.jpg' }]
+    phone: '(555) 201-0115',
+    pets: [{ id: 'p6', name: 'Peanut' }]
   },
   {
     id: 'c6',
     firstName: 'Meghann',
     lastName: 'Hill',
     email: 'meghann@cool.wow',
-    accountStanding: 'good',
+    phone: '(555) 201-0116',
     pets: [
-      { id: 'p7', name: 'Pickles', imageUrl: '/demo/pets/pickles.jpg' },
-      { id: 'p8', name: 'Smokey', imageUrl: '/demo/pets/smokey.jpg' }
+      { id: 'p7', name: 'Pickles' },
+      { id: 'p8', name: 'Smokey' }
     ]
   },
   {
@@ -88,33 +85,26 @@ const clients: DemoClient[] = [
     firstName: 'Sam',
     lastName: 'Lee',
     email: 'sam@cool.wow',
-    accountStanding: 'past due',
-    pets: [{ id: 'p9', name: 'Olive', imageUrl: '/demo/pets/olive.jpg' }]
+    phone: '(555) 201-0117',
+    pets: [{ id: 'p9', name: 'Olive' }]
   },
   {
     id: 'c8',
     firstName: 'Tieme',
     lastName: 'Vos',
     email: 'tieme@cool.wow',
-    accountStanding: 'good',
-    pets: [{ id: 'p10', name: 'Waffles', imageUrl: '/demo/pets/waffles.jpg' }]
+    phone: '(555) 201-0118',
+    pets: [{ id: 'p10', name: 'Waffles' }]
   },
   {
     id: 'c9',
     firstName: 'Joseph',
     lastName: 'Fox',
     email: 'joseph@cool.wow',
-    accountStanding: 'good',
-    pets: [{ id: 'p11', name: 'Ziggy', imageUrl: '/demo/pets/ziggy.jpg' }]
+    phone: '(555) 201-0119',
+    pets: [{ id: 'p11', name: 'Ziggy' }]
   }
 ]
-
-const BADGE_COLOR: Record<AccountStanding, 'success' | 'warning' | 'error'> = {
-  good: 'success',
-  'past due': 'warning',
-  delinquent: 'error',
-  suspended: 'error'
-}
 
 // Local sorting state so the Client Name header menu works like the real app.
 const sorting = ref<{ id: string; desc: boolean }[]>([])
@@ -176,18 +166,13 @@ const columns: TableColumn<DemoClient>[] = [
       )
     }
   },
-  { accessorKey: 'accountStanding', header: 'Account Standing' },
+  { accessorKey: 'phone', header: 'Phone' },
   { accessorKey: 'pets', header: 'Pets' },
   { id: 'actions' }
 ]
 
-// The real app's single menu item plus a few plausible actions; all inert.
-const rowMenuItems = [
-  { label: 'Open client account', icon: 'i-lucide-info' },
-  { label: 'New appointment', icon: 'i-lucide-calendar-plus' },
-  { label: 'New invoice', icon: 'i-lucide-receipt' },
-  { label: 'Archive client', icon: 'i-lucide-archive' }
-]
+// The real app's single menu item; inert here.
+const rowMenuItems = [{ label: 'Open client account', icon: 'i-lucide-info' }]
 
 function onRowSelect() {
   // Rows navigate to the client profile in the real app; inert in the demo.
@@ -207,7 +192,12 @@ function onRowSelect() {
           :columns="columns"
           sticky
           class="bg-elevated/20 rounded-md border border-default"
-          :ui="{ thead: 'bg-elevated', tr: 'cursor-pointer' }"
+          :ui="{
+            thead: 'bg-elevated',
+            tr: 'cursor-pointer',
+            th: 'max-sm:px-2.5',
+            td: 'max-sm:px-2.5'
+          }"
           @select="onRowSelect"
         >
           <template #lastName-cell="{ row }">
@@ -224,12 +214,6 @@ function onRowSelect() {
             </div>
           </template>
 
-          <template #accountStanding-cell="{ row }">
-            <UBadge :color="BADGE_COLOR[row.original.accountStanding]" variant="soft" class="capitalize">
-              {{ row.original.accountStanding }}
-            </UBadge>
-          </template>
-
           <template #pets-cell="{ row }">
             <UAvatarGroup>
               <UTooltip
@@ -239,7 +223,7 @@ function onRowSelect() {
                 :content="{ side: 'top' }"
                 arrow
               >
-                <UAvatar :src="pet.imageUrl" :alt="pet.name" size="sm" />
+                <UAvatar :alt="pet.name" size="sm" />
               </UTooltip>
             </UAvatarGroup>
           </template>
