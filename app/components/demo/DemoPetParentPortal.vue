@@ -3,8 +3,8 @@
  * Live replica of the Lucy app's pet parent portal (/portal): two tabs over a
  * single column of cards, like the app's settings pages. Home shows upcoming
  * visits, invoices and the notes a clinic has shared; Settings shows contact
- * details. The column scrolls inside the DemoCanvas card. All data is hardcoded demo
- * content, and the invoice buttons and Sign Out are inert.
+ * details. The column scrolls inside the DemoCanvas card. All data is hardcoded
+ * demo content, and the invoice buttons and Sign Out are inert.
  */
 type PortalTab = 'home' | 'settings'
 
