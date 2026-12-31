@@ -47,6 +47,8 @@ const CONTACT_DETAILS = [
   { label: 'Phone Number', value: '(555) 010-0142' }
 ]
 
+const HOME_CARD_UI = { body: 'p-3 sm:p-3 flex flex-col gap-2' }
+
 const activeTab = ref<PortalTab>('home')
 </script>
 
@@ -83,7 +85,7 @@ const activeTab = ref<PortalTab>('home')
       >
         <div class="mx-auto flex max-w-md flex-col gap-3 p-3">
           <template v-if="activeTab === 'home'">
-            <UCard variant="subtle" :ui="{ body: 'p-3 sm:p-3 flex flex-col gap-2' }">
+            <UCard variant="subtle" :ui="HOME_CARD_UI">
               <p class="text-sm font-semibold text-highlighted">
                 Upcoming visits
               </p>
@@ -107,7 +109,7 @@ const activeTab = ref<PortalTab>('home')
               </div>
             </UCard>
 
-            <UCard variant="subtle" :ui="{ body: 'p-3 sm:p-3 flex flex-col gap-2' }">
+            <UCard variant="subtle" :ui="HOME_CARD_UI">
               <p class="text-sm font-semibold text-highlighted">
                 Invoices
               </p>
@@ -144,7 +146,7 @@ const activeTab = ref<PortalTab>('home')
               </div>
             </UCard>
 
-            <UCard variant="subtle" :ui="{ body: 'p-3 sm:p-3 flex flex-col gap-2' }">
+            <UCard variant="subtle" :ui="HOME_CARD_UI">
               <p class="text-sm font-semibold text-highlighted">
                 Notes from your clinic
               </p>
