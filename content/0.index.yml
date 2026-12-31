@@ -9,8 +9,8 @@ hero:
     label: Now in Pre-Alpha
   links:
     - label: See it in action
-      icon: i-lucide-arrow-down
-      to: "#preview"
+      icon: i-lucide-mouse-pointer-click
+      to: /demo
       size: xl
     - label: Get started
       icon: i-lucide-user-plus

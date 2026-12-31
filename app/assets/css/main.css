@@ -19,6 +19,25 @@
   --color-green-950: #052e16;
 }
 
+/* The app's own surface tints, used by the sample clinic at /demo. */
+@theme inline {
+  --background-color-panel: color-mix(
+    in oklab,
+    var(--ui-bg-elevated) 20%,
+    transparent
+  );
+  --background-color-hover: color-mix(
+    in oklab,
+    var(--ui-bg-elevated) 50%,
+    transparent
+  );
+  --background-color-selected: color-mix(
+    in oklab,
+    var(--ui-primary) 10%,
+    transparent
+  );
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -49,7 +68,11 @@ html {
 
 /* Live product demos (app/components/demo/) replicate app.lucy.vet UI, which
    relies on a global pointer-cursor rule in that app's own CSS. Mirror it
-   here, scoped to the demo widgets. */
+   here, scoped to the demo widgets and the sample clinic at /demo. */
+.sample-clinic button:not(:disabled),
+.sample-clinic [role="option"],
+.sample-clinic [role="menuitem"],
+.sample-clinic [role="tab"],
 .demo-app-ui button,
 .demo-app-ui [role="button"],
 .demo-app-ui a[href],
@@ -62,4 +85,15 @@ html {
   --ui-bg-muted: var(--ui-color-neutral-900);
   --ui-bg-elevated: var(--ui-color-neutral-900);
   --ui-bg-accented: var(--ui-color-neutral-800);
+}
+
+/* The app's light mode colors, which are darker than this site's so that text
+   and tinted badges stay readable. The sample clinic at /demo sets the class. */
+html.sample-clinic:not(.dark) {
+  --ui-primary: var(--ui-color-primary-800);
+  --ui-success: var(--ui-color-success-800);
+  --ui-info: var(--ui-color-info-800);
+  --ui-warning: var(--ui-color-warning-800);
+  --ui-error: var(--ui-color-error-800);
+  --ui-text-muted: var(--ui-color-neutral-600);
 }

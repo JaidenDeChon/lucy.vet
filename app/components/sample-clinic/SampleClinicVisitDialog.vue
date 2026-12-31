@@ -1,0 +1,276 @@
+<script setup lang="ts">
+import { formatDateTime, toDateTimeInput } from '~/utils/sample-clinic/format'
+import {
+  APPOINTMENT_STATUS_OPTIONS,
+  APPOINTMENT_TYPES,
+  DURATION_OPTIONS,
+  PROCEDURE_OPTIONS
+} from '~/utils/sample-clinic/labels'
+import type {
+  AppointmentStatus,
+  AppointmentType,
+  ProcedureType
+} from '~/utils/sample-clinic/types'
+
+const clinic = useSampleClinic()
+const { linkTo } = useSampleClinicView()
+const toast = useToast()
+
+const NOTE_ROWS = 3
+
+const visit = computed(() =>
+  clinic.appointments.value.find(({ id }) => id === clinic.openVisitId.value)
+)
+
+const scheduledAt = ref('')
+const type = ref<AppointmentType>('Routine Checkup')
+const status = ref<AppointmentStatus>('scheduled')
+const procedure = ref<ProcedureType>()
+const durationMinutes = ref(0)
+
+const isAddingNote = ref(false)
+const noteText = ref('')
+const notePetIds = ref<string[]>([])
+
+const isOpen = computed({
+  get: () => visit.value !== undefined,
+  set: (open) => {
+    if (!open) clinic.openVisitId.value = null
+  }
+})
+
+watch(clinic.openVisitId, () => {
+  if (!visit.value) return
+  scheduledAt.value = toDateTimeInput(visit.value.scheduledAt)
+  type.value = visit.value.type
+  status.value = visit.value.status
+  procedure.value = visit.value.procedure ?? undefined
+  durationMinutes.value = visit.value.durationMinutes
+  isAddingNote.value = false
+})
+
+// Some sample visits have a length the booking list doesn't offer.
+const durationOptions = computed(() =>
+  DURATION_OPTIONS.some(({ value }) => value === durationMinutes.value)
+    ? DURATION_OPTIONS
+    : [
+        {
+          value: durationMinutes.value,
+          label: `${durationMinutes.value} minutes`
+        },
+        ...DURATION_OPTIONS
+      ]
+)
+
+const petOptions = computed(() =>
+  (visit.value?.petIds ?? []).map((id) => ({
+    value: id,
+    label: clinic.petNames([id])
+  }))
+)
+
+function startNote() {
+  noteText.value = ''
+  notePetIds.value = [...(visit.value?.petIds ?? [])]
+  isAddingNote.value = true
+}
+
+function saveNote() {
+  const content = noteText.value.trim()
+  if (!visit.value || !content) return
+  clinic.addVisitNote(visit.value.id, { content, petIds: notePetIds.value })
+  isAddingNote.value = false
+}
+
+function save() {
+  if (!visit.value) return
+  clinic.updateAppointment(visit.value.id, {
+    scheduledAt: new Date(scheduledAt.value),
+    type: type.value,
+    status: status.value,
+    procedure: procedure.value ?? null,
+    durationMinutes: durationMinutes.value
+  })
+  isOpen.value = false
+  toast.add({
+    title: 'Appointment updated',
+    icon: 'i-lucide-circle-check',
+    color: 'success'
+  })
+}
+</script>
+
+<template>
+  <UModal
+    v-model:open="isOpen"
+    :title="visit ? `Appointment for ${clinic.petNames(visit.petIds)}` : 'Appointment'"
+    :description="visit ? `${clinic.clientName(visit.clientId)}, ${formatDateTime(visit.scheduledAt)}` : ''"
+    :ui="{ content: 'sm:max-w-2xl', footer: 'flex-wrap justify-end' }"
+  >
+    <template #body>
+      <form
+        id="edit-visit"
+        class="grid gap-4 sm:grid-cols-2"
+        @submit.prevent="save"
+      >
+        <UFormField label="Status">
+          <USelect
+            v-model="status"
+            :items="APPOINTMENT_STATUS_OPTIONS"
+            class="w-full"
+          />
+        </UFormField>
+        <UFormField label="Type">
+          <USelect
+            v-model="type"
+            :items="APPOINTMENT_TYPES"
+            class="w-full"
+          />
+        </UFormField>
+        <UFormField label="Date & Time">
+          <UInput
+            v-model="scheduledAt"
+            type="datetime-local"
+            required
+            class="w-full"
+          />
+        </UFormField>
+        <UFormField label="Duration">
+          <USelect
+            v-model="durationMinutes"
+            :items="durationOptions"
+            class="w-full"
+          />
+        </UFormField>
+        <UFormField label="Procedure">
+          <USelect
+            v-model="procedure"
+            :items="PROCEDURE_OPTIONS"
+            placeholder="None"
+            class="w-full"
+          />
+        </UFormField>
+      </form>
+
+      <section
+        v-if="visit && clinic.features.visitNotes"
+        aria-labelledby="sample-visit-notes"
+        class="mt-6 flex flex-col gap-3"
+      >
+        <div class="flex items-center justify-between border-b border-default pb-2">
+          <h3
+            id="sample-visit-notes"
+            class="text-sm font-semibold text-highlighted"
+          >
+            Notes
+          </h3>
+          <UButton
+            v-if="!isAddingNote"
+            label="Add Note"
+            icon="i-lucide-plus"
+            variant="soft"
+            size="sm"
+            @click="startNote"
+          />
+        </div>
+
+        <form
+          v-if="isAddingNote"
+          class="flex flex-col gap-3 rounded-lg border border-primary bg-selected p-3"
+          @submit.prevent="saveNote"
+        >
+          <UTextarea
+            v-model="noteText"
+            :rows="NOTE_ROWS"
+            aria-label="Note"
+            placeholder="Enter note text…"
+            required
+            autofocus
+            class="w-full"
+          />
+          <UCheckboxGroup
+            v-model="notePetIds"
+            legend="About"
+            orientation="horizontal"
+            :items="petOptions"
+          />
+          <div class="flex justify-end gap-2">
+            <UButton
+              label="Discard"
+              color="neutral"
+              variant="ghost"
+              size="sm"
+              @click="isAddingNote = false"
+            />
+            <UButton
+              type="submit"
+              label="Save Note"
+              size="sm"
+            />
+          </div>
+        </form>
+
+        <p
+          v-if="!visit.notes.length && !isAddingNote"
+          class="text-sm text-muted"
+        >
+          No notes yet.
+        </p>
+        <article
+          v-for="note in visit.notes"
+          :key="note.id"
+          class="flex flex-col gap-2 rounded-lg border border-default p-3"
+        >
+          <p class="text-sm leading-relaxed break-words whitespace-pre-wrap text-default">
+            {{ note.content }}
+          </p>
+          <div class="flex flex-wrap gap-1">
+            <UBadge
+              v-for="petId in note.petIds"
+              :key="petId"
+              :label="clinic.petNames([petId])"
+              color="neutral"
+              variant="soft"
+              size="sm"
+            />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs text-muted">
+              Added by {{ note.author }}, {{ formatDateTime(note.createdAt) }}
+            </p>
+            <UButton
+              icon="i-lucide-trash-2"
+              color="error"
+              variant="ghost"
+              size="xs"
+              :aria-label="`Delete note by ${note.author}, ${formatDateTime(note.createdAt)}`"
+              @click="clinic.removeVisitNote(visit.id, note.id)"
+            />
+          </div>
+        </article>
+      </section>
+    </template>
+
+    <template #footer>
+      <UButton
+        v-if="visit"
+        label="Open Account"
+        variant="link"
+        class="me-auto"
+        :to="linkTo('patients', { client: visit.clientId })"
+        @click="isOpen = false"
+      />
+      <UButton
+        label="Close"
+        color="neutral"
+        variant="ghost"
+        @click="isOpen = false"
+      />
+      <UButton
+        type="submit"
+        form="edit-visit"
+        label="Save Changes"
+      />
+    </template>
+  </UModal>
+</template>
