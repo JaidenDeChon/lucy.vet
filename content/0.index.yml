@@ -21,7 +21,7 @@ hero:
 sections:
   - title: Built for veterinary clinics
     id: preview
-    description: From solo practitioners to multi-location hospitals, Lucy VPMS scales with your practice and adapts to your unique workflows.
+    description: Lucy VPMS works for a single clinic or several. Each location gets its own clinic in Lucy VPMS, and your staff can switch between the ones they work at.
     orientation: horizontal
     demo: clinic-showcase
     features:

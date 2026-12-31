@@ -13,14 +13,12 @@ interface DemoPet {
   name: string
 }
 
-type AccountStanding = 'good' | 'past due' | 'delinquent' | 'suspended'
-
 interface DemoClient {
   id: string
   firstName: string
   lastName: string
   email: string
-  accountStanding: AccountStanding
+  phone: string
   pets: DemoPet[]
 }
 
@@ -33,7 +31,7 @@ const clients: DemoClient[] = [
     firstName: 'Ahmed',
     lastName: 'Khan',
     email: 'ahmed@cool.wow',
-    accountStanding: 'good',
+    phone: '(555) 201-0111',
     pets: [{ id: 'p1', name: 'Biscuit' }]
   },
   {
@@ -41,7 +39,7 @@ const clients: DemoClient[] = [
     firstName: 'Harmen',
     lastName: 'Bos',
     email: 'harmen@cool.wow',
-    accountStanding: 'past due',
+    phone: '(555) 201-0112',
     pets: [{ id: 'p2', name: 'Bruno' }]
   },
   {
@@ -49,7 +47,7 @@ const clients: DemoClient[] = [
     firstName: 'Mikey',
     lastName: 'Cruz',
     email: 'mikey@cool.wow',
-    accountStanding: 'good',
+    phone: '(555) 201-0113',
     pets: [
       { id: 'p3', name: 'Miso' },
       { id: 'p4', name: 'Mochi' }
@@ -60,7 +58,7 @@ const clients: DemoClient[] = [
     firstName: 'Tami',
     lastName: 'Wong',
     email: 'tami@cool.wow',
-    accountStanding: 'delinquent',
+    phone: '(555) 201-0114',
     pets: [{ id: 'p5', name: 'Clover' }]
   },
   {
@@ -68,7 +66,7 @@ const clients: DemoClient[] = [
     firstName: 'Justin',
     lastName: 'Reed',
     email: 'justin@cool.wow',
-    accountStanding: 'good',
+    phone: '(555) 201-0115',
     pets: [{ id: 'p6', name: 'Peanut' }]
   },
   {
@@ -76,7 +74,7 @@ const clients: DemoClient[] = [
     firstName: 'Meghann',
     lastName: 'Hill',
     email: 'meghann@cool.wow',
-    accountStanding: 'good',
+    phone: '(555) 201-0116',
     pets: [
       { id: 'p7', name: 'Pickles' },
       { id: 'p8', name: 'Smokey' }
@@ -87,7 +85,7 @@ const clients: DemoClient[] = [
     firstName: 'Sam',
     lastName: 'Lee',
     email: 'sam@cool.wow',
-    accountStanding: 'past due',
+    phone: '(555) 201-0117',
     pets: [{ id: 'p9', name: 'Olive' }]
   },
   {
@@ -95,7 +93,7 @@ const clients: DemoClient[] = [
     firstName: 'Tieme',
     lastName: 'Vos',
     email: 'tieme@cool.wow',
-    accountStanding: 'good',
+    phone: '(555) 201-0118',
     pets: [{ id: 'p10', name: 'Waffles' }]
   },
   {
@@ -103,17 +101,10 @@ const clients: DemoClient[] = [
     firstName: 'Joseph',
     lastName: 'Fox',
     email: 'joseph@cool.wow',
-    accountStanding: 'good',
+    phone: '(555) 201-0119',
     pets: [{ id: 'p11', name: 'Ziggy' }]
   }
 ]
-
-const BADGE_COLOR: Record<AccountStanding, 'success' | 'warning' | 'error'> = {
-  good: 'success',
-  'past due': 'warning',
-  delinquent: 'error',
-  suspended: 'error'
-}
 
 // Local sorting state so the Client Name header menu works like the real app.
 const sorting = ref<{ id: string; desc: boolean }[]>([])
@@ -175,7 +166,7 @@ const columns: TableColumn<DemoClient>[] = [
       )
     }
   },
-  { accessorKey: 'accountStanding', header: 'Account Standing' },
+  { accessorKey: 'phone', header: 'Phone' },
   { accessorKey: 'pets', header: 'Pets' },
   { id: 'actions' }
 ]
@@ -216,12 +207,6 @@ function onRowSelect() {
                 <span class="truncate text-xs text-muted">{{ row.original.email }}</span>
               </div>
             </div>
-          </template>
-
-          <template #accountStanding-cell="{ row }">
-            <UBadge :color="BADGE_COLOR[row.original.accountStanding]" variant="soft" class="capitalize">
-              {{ row.original.accountStanding }}
-            </UBadge>
           </template>
 
           <template #pets-cell="{ row }">

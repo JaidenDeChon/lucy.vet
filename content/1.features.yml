@@ -10,8 +10,8 @@ sections:
     orientation: horizontal
     demo: calendar
     features:
-      - name: Scheduling forms for new and returning patients
-        description: Flexible scheduling forms that capture all necessary information for both new and returning patients.
+      - name: Quick booking
+        description: Book a visit for one or more of a client's pets, with its type, date, time, and length.
         icon: i-lucide-calendar
       - name: Visit status
         description: Mark each visit as checked in, in progress, in recovery, or awaiting discharge.
@@ -26,8 +26,8 @@ sections:
     reverse: true
     demo: patient-workspace
     features:
-      - name: Unified patient timelines
-        description: Comprehensive timelines that bring together medical history, treatments, and communications in one place.
+      - name: Everything about a client on one page
+        description: See a client's pets, visits, notes, and every logged call and message on one page.
         icon: i-lucide-file-heart
       - name: Notes on every visit
         description: Write notes on each visit and link them to the pets they're about.
@@ -48,7 +48,7 @@ sections:
         description: Track stock levels, expiration dates, and what to reorder across medications and supplies.
         icon: i-lucide-package
       - name: Post-visit follow-up tools
-        description: Log every call and message with a client, and share visit notes with them, so clinics stay connected after the appointment.
+        description: Log every call and message with a client, so anyone on your team can pick up where the last one left off.
         icon: i-lucide-message-square-heart
   - id: parents
     title: Engage pet parents with tools that fit their needs
