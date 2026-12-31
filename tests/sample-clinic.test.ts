@@ -40,13 +40,23 @@ describe('privacy', () => {
 
   test('no sample contact detail can reach a real person', () => {
     for (const client of buildSampleClinic(NOW).clients) {
-      expect(client.email).toEndWith('.test')
+      expect(client.email).toEndWith('@example.com')
       expect(client.phone).toStartWith('555-')
     }
   })
 })
 
 describe('the sample clinic', () => {
+  test('mentions no reminders or account suspension', () => {
+    const { clients, communications, ledger } = buildSampleClinic(NOW)
+    const words = [
+      ...clients.map(({ notes }) => notes),
+      ...communications.map(({ summary }) => summary),
+      ...ledger.map(({ reason }) => reason)
+    ].join(' ')
+    expect(words).not.toMatch(/remind|suspen|reactivat/i)
+  })
+
   test('each copy is its own', () => {
     const first = buildSampleClinic(NOW)
     first.clients.pop()

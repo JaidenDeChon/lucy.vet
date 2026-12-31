@@ -2,10 +2,12 @@ import type { SampleClient, SamplePet } from './types'
 
 /**
  * The people and pets in the sample clinic. They are the made-up ones Lucy's
- * own test data uses (supabase/seeds in app.lucy.vet), names and all. The email
- * addresses end in .test and the phone numbers have no real area code, so
- * neither can reach anyone. Only the city and ZIP code differ from that data,
- * so that no address is a real one.
+ * own test data uses (supabase/seeds in app.lucy.vet). Their names stay exactly
+ * as they are there. Emails, some streets, cities, ZIP codes and three client
+ * notes differ, so that nothing else hints at a game or film, no address is a
+ * real one, and nobody expects text reminders. The emails are at example.com,
+ * which is reserved, and the phone numbers have no real area code, so neither
+ * can reach anyone.
  */
 const SAMPLE_CITY = 'Sample City'
 const SAMPLE_ZIP = '00000'
@@ -15,20 +17,20 @@ export const SAMPLE_CLIENTS: SampleClient[] = [
     id: 'client-main-smith',
     firstName: 'Gordon',
     lastName: 'Freeman',
-    email: 'crowbar.theory@blackmesa.example.test',
+    email: 'gordon.freeman@example.com',
     phone: '555-100-0001',
     addressLineOne: '100 Cedar St',
     addressLineTwo: '',
     city: SAMPLE_CITY,
     stateProvince: 'OR',
     zipCode: SAMPLE_ZIP,
-    notes: 'Prefers SMS confirmations'
+    notes: 'Prefers text messages'
   },
   {
     id: 'client-main-rivera',
     firstName: 'Forrest',
     lastName: 'Gump',
-    email: 'run.forrest.run@bubbagump.example.test',
+    email: 'forrest.gump@example.com',
     phone: '555-100-0002',
     addressLineOne: '220 Pine Ave',
     addressLineTwo: 'Unit 2B',
@@ -41,7 +43,7 @@ export const SAMPLE_CLIENTS: SampleClient[] = [
     id: 'client-main-chen',
     firstName: 'Daisy',
     lastName: 'Fuller',
-    email: 'hummingbird.daisy@buttonhouse.example.test',
+    email: 'daisy.fuller@example.com',
     phone: '555-100-0003',
     addressLineOne: '15 Oak Blvd',
     addressLineTwo: '',
@@ -54,22 +56,22 @@ export const SAMPLE_CLIENTS: SampleClient[] = [
     id: 'client-main-curran',
     firstName: 'Jenny',
     lastName: 'Curran',
-    email: 'jenny.and.forrest@greenbow.example.test',
+    email: 'jenny.curran@example.com',
     phone: '555-100-0004',
     addressLineOne: '412 Alder Ln',
     addressLineTwo: '',
     city: SAMPLE_CITY,
     stateProvince: 'OR',
     zipCode: SAMPLE_ZIP,
-    notes: 'Prefers email reminders'
+    notes: 'Prefers email'
   },
   {
     id: 'client-main-walsh',
     firstName: 'Mikey',
     lastName: 'Walsh',
-    email: 'never.say.die@goondocks.example.test',
+    email: 'mikey.walsh@example.com',
     phone: '555-100-0005',
-    addressLineOne: '33 Astoria Dr',
+    addressLineOne: '33 Birch Dr',
     addressLineTwo: '',
     city: SAMPLE_CITY,
     stateProvince: 'OR',
@@ -80,9 +82,9 @@ export const SAMPLE_CLIENTS: SampleClient[] = [
     id: 'client-main-calhoun',
     firstName: 'Barney',
     lastName: 'Calhoun',
-    email: 'civil.protection.17@city17.example.test',
+    email: 'barney.calhoun@example.com',
     phone: '555-100-0006',
-    addressLineOne: '9 Mesa Ct',
+    addressLineOne: '9 Maple Ct',
     addressLineTwo: '',
     city: SAMPLE_CITY,
     stateProvince: 'OR',
@@ -93,9 +95,9 @@ export const SAMPLE_CLIENTS: SampleClient[] = [
     id: 'client-main-vance',
     firstName: 'Alyx',
     lastName: 'Vance',
-    email: 'dogsidekick.alyx@resistance.example.test',
+    email: 'alyx.vance@example.com',
     phone: '555-100-0007',
-    addressLineOne: '48 Resistance Way',
+    addressLineOne: '48 Juniper Way',
     addressLineTwo: '',
     city: SAMPLE_CITY,
     stateProvince: 'OR',
@@ -106,7 +108,7 @@ export const SAMPLE_CLIENTS: SampleClient[] = [
     id: 'client-main-taylor',
     firstName: 'Dan',
     lastName: 'Taylor',
-    email: 'shrimp.life@bubbagump.example.test',
+    email: 'dan.taylor@example.com',
     phone: '555-100-0008',
     addressLineOne: '51 Bayfront Rd',
     addressLineTwo: '',
@@ -119,22 +121,22 @@ export const SAMPLE_CLIENTS: SampleClient[] = [
     id: 'client-main-cohen',
     firstName: 'Lawrence',
     lastName: 'Cohen',
-    email: 'gadgeteer.goonie@goondocks.example.test',
+    email: 'lawrence.cohen@example.com',
     phone: '555-100-0009',
     addressLineOne: '77 Harbor St',
     addressLineTwo: 'Apt 5',
     city: SAMPLE_CITY,
     stateProvince: 'OR',
     zipCode: SAMPLE_ZIP,
-    notes: 'Text reminders only'
+    notes: 'Prefers texts over calls'
   },
   {
     id: 'client-main-beifong',
     firstName: 'Toph',
     lastName: 'Beifong',
-    email: 'melon.lord@earthkingdom.example.test',
+    email: 'toph.beifong@example.com',
     phone: '555-100-0010',
-    addressLineOne: '12 Earth Rm',
+    addressLineOne: '12 Willow Rd',
     addressLineTwo: '',
     city: SAMPLE_CITY,
     stateProvince: 'OR',

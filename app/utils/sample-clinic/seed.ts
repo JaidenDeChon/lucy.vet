@@ -111,16 +111,8 @@ const VISITS: VisitRow[] = [
     0,
     '9:00',
     'New Patient',
-    45,
-    'in-progress',
-    null,
-    [
-      [
-        'First visit. Jenny says Forrest runs everywhere and never seems to tire.',
-        'Vet tech',
-        ['patient-main-jenny']
-      ]
-    ]
+    40,
+    'scheduled'
   ],
   [
     'visit-dog',
@@ -160,7 +152,7 @@ const VISITS: VisitRow[] = [
     1,
     '10:30',
     'Procedure',
-    30,
+    25,
     'scheduled',
     'microchip'
   ],
@@ -230,7 +222,7 @@ const VISITS: VisitRow[] = [
     14,
     '15:45',
     'Procedure',
-    30,
+    35,
     'scheduled',
     'vaccines'
   ]
@@ -244,11 +236,13 @@ type CommunicationRow = [
   daysAgo: number
 ]
 
+// People write these entries. Lucy sends no reminders in version one, so none
+// may read as if it did.
 const COMMUNICATIONS: CommunicationRow[] = [
   [
     'client-main-smith',
     'sms',
-    'Sent annual wellness reminder via SMS.',
+    'Client texted to ask for an annual exam date.',
     'Front desk',
     26
   ],
@@ -269,7 +263,7 @@ const COMMUNICATIONS: CommunicationRow[] = [
   [
     'client-main-rivera',
     'email',
-    'Sent account status reminder email.',
+    'Client emailed to ask what is left to pay on the last invoice.',
     'Front desk',
     14
   ],
@@ -290,21 +284,21 @@ const COMMUNICATIONS: CommunicationRow[] = [
   [
     'client-main-chen',
     'sms',
-    'Sent wellness exam reminder via SMS.',
+    'Client texted to ask about a wellness exam for Aang.',
     'Front desk',
     30
   ],
   [
     'client-main-chen',
     'portal',
-    'Client acknowledged reminder in portal.',
+    'Client checked their contact details in the portal.',
     'Vet tech',
     27
   ],
   [
     'client-main-curran',
     'email',
-    'Sent intake packet completion reminder.',
+    'Sent the intake packet by email.',
     'Front desk',
     20
   ],
@@ -318,7 +312,7 @@ const COMMUNICATIONS: CommunicationRow[] = [
   [
     'client-main-walsh',
     'sms',
-    'Sent kitten booster reminder.',
+    'Client texted to ask when the kitten booster is due.',
     'Front desk',
     18
   ],
@@ -332,7 +326,7 @@ const COMMUNICATIONS: CommunicationRow[] = [
   [
     'client-main-calhoun',
     'email',
-    'Sent account review notice with clinic callback options.',
+    'Emailed about the open dental cleaning invoice.',
     'Admin',
     22
   ],
@@ -353,14 +347,14 @@ const COMMUNICATIONS: CommunicationRow[] = [
   [
     'client-main-vance',
     'sms',
-    'Sent response and follow-up visit reminder.',
+    'Answered a question about medication timing by text.',
     'Front desk',
     11
   ],
   [
     'client-main-taylor',
     'email',
-    'Sent clinic policy reminder for account reactivation.',
+    "Emailed the clinic's payment policy.",
     'Admin',
     16
   ],
@@ -374,7 +368,7 @@ const COMMUNICATIONS: CommunicationRow[] = [
   [
     'client-main-cohen',
     'sms',
-    'Sent preventive care reminder.',
+    'Client texted to ask about preventive care for Data.',
     'Front desk',
     15
   ],
@@ -441,7 +435,7 @@ const LEDGER: LedgerRowSeed[] = [
     5000,
     28,
     'invoice-taylor',
-    'Invoice voided due to account suspension'
+    'Invoice voided because the consult was canceled'
   ],
   [
     'quote-rivera',
