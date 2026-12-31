@@ -52,11 +52,14 @@ sections:
         icon: i-lucide-message-square-heart
   - id: parents
     title: Engage pet parents with tools that fit their needs
-    description: Pet parents see their invoices, the notes your clinic shares with them and their contact details in one simple place.
+    description: Pet parents see their upcoming visits, their invoices, the notes your clinic shares with them and their contact details in one simple place.
     orientation: horizontal
     reverse: true
     demo: pet-parent-portal
     features:
+      - name: Upcoming visits
+        description: Pet parents can see their upcoming visits, with the date, time, and type of each one.
+        icon: i-lucide-calendar-clock
       - name: Invoices to view and download
         description: Pet parents can open an invoice or save it as a PDF from any device.
         icon: i-lucide-receipt-text
