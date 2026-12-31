@@ -35,7 +35,7 @@ sections:
         description: Generate invoices and keep every charge, payment, and refund together in one billing ledger.
         icon: i-lucide-credit-card
       - name: Inventory management
-        description: Track medications, supplies, and equipment, with low stock alerts.
+        description: Track medications, supplies, and equipment, and see low stock alerts in Lucy VPMS.
         icon: i-lucide-box
 
   - title: Designed for zero friction
@@ -69,7 +69,7 @@ features:
       description: Generate invoices and keep every charge, payment, and refund together in one billing ledger.
       icon: i-lucide-credit-card
     - title: Inventory Management
-      description: Track medications, supplies, and equipment, with low stock alerts.
+      description: Track medications, supplies, and equipment, and see low stock alerts in Lucy VPMS.
       icon: i-lucide-box
     - title: Cloud-based Access
       description: Access your practice management system from anywhere, on any device, with secure cloud hosting.

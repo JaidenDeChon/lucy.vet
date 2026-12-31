@@ -62,14 +62,6 @@ interface DemoCommunication {
   loggedBy: string
 }
 
-interface DemoPaymentMethod {
-  id: string
-  maskedNumber: string
-  cardholder: string
-  expiry: string
-  expired: boolean
-}
-
 interface DemoLedgerEvent {
   id: string
   typeLabel: string
@@ -267,23 +259,6 @@ const ledgerEvents: DemoLedgerEvent[] = [
     pastDue: false,
     deltaLabel: '+$85.00',
     runningLabel: 'Running $85.00'
-  }
-]
-
-const paymentMethods: DemoPaymentMethod[] = [
-  {
-    id: 'pm1',
-    maskedNumber: '•••• •••• •••• 4242',
-    cardholder: 'Maria Santos',
-    expiry: '04/27',
-    expired: false
-  },
-  {
-    id: 'pm2',
-    maskedNumber: '•••• •••• •••• 8810',
-    cardholder: 'Maria Santos',
-    expiry: '11/25',
-    expired: true
   }
 ]
 
@@ -761,56 +736,6 @@ function onPanelClose() {
                             </div>
                           </div>
                         </UPageCard>
-                      </div>
-                    </section>
-
-                    <section class="border-t border-t-default px-6 py-4">
-                      <div class="mb-3 flex items-center justify-between gap-3">
-                        <h3 class="text-xs font-semibold uppercase tracking-wide text-muted">Payment Methods</h3>
-                        <UButton
-                          icon="i-lucide-plus"
-                          label="Payment Method"
-                          color="primary"
-                          variant="soft"
-                          size="xs"
-                          class="cursor-pointer"
-                        />
-                      </div>
-                      <div class="overflow-x-auto">
-                        <table class="w-full text-xs">
-                          <thead>
-                            <tr class="text-muted">
-                              <th class="w-8 py-1.5 pr-3 text-left"></th>
-                              <th class="py-1.5 pr-3 text-left font-medium">Number</th>
-                              <th class="py-1.5 pr-3 text-left font-medium">Cardholder</th>
-                              <th class="py-1.5 text-left font-medium">Expires</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr
-                              v-for="method in paymentMethods"
-                              :key="method.id"
-                              class="border-b border-b-default transition-colors last:border-0 hover:bg-elevated/50"
-                            >
-                              <td class="py-2 pr-3">
-                                <UIcon name="i-lucide-credit-card" class="text-base text-muted" />
-                              </td>
-                              <td class="whitespace-nowrap py-2 pr-3 font-mono tabular-nums">
-                                {{ method.maskedNumber }}
-                                <UBadge
-                                  v-if="method.expired"
-                                  label="Expired"
-                                  color="error"
-                                  variant="soft"
-                                  size="xs"
-                                  class="ml-1.5"
-                                />
-                              </td>
-                              <td class="max-w-28 truncate py-2 pr-3 text-muted">{{ method.cardholder }}</td>
-                              <td class="py-2 tabular-nums text-muted">{{ method.expiry }}</td>
-                            </tr>
-                          </tbody>
-                        </table>
                       </div>
                     </section>
 

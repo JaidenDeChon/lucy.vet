@@ -28,7 +28,7 @@ faq:
     - label: Can my clinic use Lucy VPMS today?
       content: Lucy VPMS is in pre-alpha, so it is still being built and things will change. The Get started page explains where it stands and how to sign in.
     - label: Can my clinic try Lucy VPMS first?
-      content: Yes. We start with a guided demo for your team. Then your clinic gets a trial period, and we move your existing records into Lucy VPMS for you, using AI to map the data from your current system onto Lucy's.
+      content: Yes. We start with a guided demo for your team. Then your clinic gets a trial period, and we set up your clinic and staff accounts in Lucy VPMS for you.
     - label: What does the price include?
       content: Full access to all features and unlimited staff accounts. The price is per clinic, not per vet.
     - label: Is annual billing cheaper?
@@ -40,4 +40,4 @@ faq:
     - label: Do I need to install anything?
       content: No. Lucy VPMS runs in your web browser on any device, so there is no software to install or maintain, and you always have the latest version.
     - label: How is my clinic's data protected?
-      content: Records are stored securely in the cloud. Each staff member signs in with their own account and has a role (front desk, vet tech, veterinarian or admin) that limits what they can see and change. Card details are entered through Stripe, and Lucy VPMS never stores full card numbers. Each clinic can only see its own records. Your data is encrypted while it's stored and while it's being sent. Notes stay private to your clinic unless your staff choose to share them with a pet parent.
+      content: Records are stored securely in the cloud. Each staff member signs in with their own account and has a role (front desk, vet tech, veterinarian or admin) that limits what they can see and change. Each clinic can only see its own records. Your data is encrypted while it's stored and while it's being sent. Notes stay private to your clinic unless your staff choose to share them with a pet parent.
