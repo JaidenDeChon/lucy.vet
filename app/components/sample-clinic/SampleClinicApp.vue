@@ -66,13 +66,33 @@ watch([view, clientId], async () => {
   focusMain()
   main.value?.parentElement?.scrollTo({ top: 0 })
 })
+
+// The phone menu takes focus when it opens, which the sidebar turns off by
+// default. Picking a screen in it leaves focus on that screen, and closing it
+// any other way puts focus back on the menu button.
+const route = useRoute()
+let menuOpenedOn = ''
+const menu = {
+  title: 'Menu',
+  description: 'Sample clinic screens',
+  content: {
+    onOpenAutoFocus: () => {
+      menuOpenedOn = route.fullPath
+    },
+    onCloseAutoFocus: (event: Event) => {
+      if (route.fullPath === menuOpenedOn) return
+      event.preventDefault()
+      focusMain()
+    }
+  }
+}
 </script>
 
 <template>
   <div class="fixed inset-0 flex flex-col bg-default">
     <UButton
       label="Skip to the clinic"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"
+      class="fixed top-2 left-2 z-50 not-focus:sr-only"
       @click="focusMain"
     />
 
@@ -88,7 +108,7 @@ watch([view, clientId], async () => {
         :default-size="SIDEBAR_WIDTH_REM"
         :max-size="SIDEBAR_WIDTH_REM"
         class="min-h-0 bg-panel"
-        :menu="{ title: 'Menu', description: 'Sample clinic screens' }"
+        :menu="menu"
       >
         <template #header="{ collapsed }">
           <AppLogo class="h-8 w-8 shrink-0" />
