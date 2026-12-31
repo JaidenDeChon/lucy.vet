@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import { Glob } from 'bun'
-import { addDays, startOfDay } from '../app/utils/sample-clinic/format'
+import {
+  addDays,
+  formatPetAge,
+  startOfDay
+} from '../app/utils/sample-clinic/format'
 import { inventoryIssue } from '../app/utils/sample-clinic/inventory'
 import {
   groupLedger,
@@ -153,6 +157,23 @@ describe('inventory', () => {
     ['above the reorder level is fine', 90, 11, null]
   ] as const)('%s', (_, daysLeft, quantity, issue) => {
     expect(inventoryIssue(item(daysLeft, quantity), NOW)).toBe(issue)
+  })
+})
+
+describe('pet ages', () => {
+  const TODAY = new Date(2027, 2, 10)
+
+  test.each([
+    ['months only', '2026-10-10', '5 months old'],
+    ['a birthday today', '2026-03-10', '1 year old'],
+    ['a year and months', '2025-11-10', '1 year, 4 months old'],
+    ['a month not finished yet', '2026-01-20', '1 year, 1 month old'],
+    ['no months from two years on', '2023-08-01', '3 years old'],
+    ['a newborn', '2027-02-20', 'Under 1 month old'],
+    ['a birth date to come', '2027-03-20', ''],
+    ['not a date', 'soon', '']
+  ])('%s', (_case, dateOfBirth, age) => {
+    expect(formatPetAge(dateOfBirth, TODAY)).toBe(age)
   })
 })
 
