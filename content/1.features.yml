@@ -67,5 +67,5 @@ sections:
         description: Notes are private to your clinic by default. Staff can share the ones a pet parent should see.
         icon: i-lucide-notebook-pen
       - name: Contact details they keep current
-        description: Pet parents can update their own name, email, phone number and address.
+        description: Pet parents can update their own name, phone number and address.
         icon: i-lucide-contact
