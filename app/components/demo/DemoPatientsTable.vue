@@ -11,7 +11,6 @@ import type { TableColumn } from '@nuxt/ui'
 interface DemoPet {
   id: string
   name: string
-  imageUrl: string
 }
 
 type AccountStanding = 'good' | 'past due' | 'delinquent' | 'suspended'
@@ -35,7 +34,7 @@ const clients: DemoClient[] = [
     lastName: 'Khan',
     email: 'ahmed@cool.wow',
     accountStanding: 'good',
-    pets: [{ id: 'p1', name: 'Biscuit', imageUrl: '/demo/pets/biscuit.jpg' }]
+    pets: [{ id: 'p1', name: 'Biscuit' }]
   },
   {
     id: 'c2',
@@ -43,7 +42,7 @@ const clients: DemoClient[] = [
     lastName: 'Bos',
     email: 'harmen@cool.wow',
     accountStanding: 'past due',
-    pets: [{ id: 'p2', name: 'Bruno', imageUrl: '/demo/pets/bruno.jpg' }]
+    pets: [{ id: 'p2', name: 'Bruno' }]
   },
   {
     id: 'c3',
@@ -52,8 +51,8 @@ const clients: DemoClient[] = [
     email: 'mikey@cool.wow',
     accountStanding: 'good',
     pets: [
-      { id: 'p3', name: 'Miso', imageUrl: '/demo/pets/miso.jpg' },
-      { id: 'p4', name: 'Mochi', imageUrl: '/demo/pets/mochi.jpg' }
+      { id: 'p3', name: 'Miso' },
+      { id: 'p4', name: 'Mochi' }
     ]
   },
   {
@@ -62,7 +61,7 @@ const clients: DemoClient[] = [
     lastName: 'Wong',
     email: 'tami@cool.wow',
     accountStanding: 'delinquent',
-    pets: [{ id: 'p5', name: 'Clover', imageUrl: '/demo/pets/clover.jpg' }]
+    pets: [{ id: 'p5', name: 'Clover' }]
   },
   {
     id: 'c5',
@@ -70,7 +69,7 @@ const clients: DemoClient[] = [
     lastName: 'Reed',
     email: 'justin@cool.wow',
     accountStanding: 'good',
-    pets: [{ id: 'p6', name: 'Peanut', imageUrl: '/demo/pets/peanut.jpg' }]
+    pets: [{ id: 'p6', name: 'Peanut' }]
   },
   {
     id: 'c6',
@@ -79,8 +78,8 @@ const clients: DemoClient[] = [
     email: 'meghann@cool.wow',
     accountStanding: 'good',
     pets: [
-      { id: 'p7', name: 'Pickles', imageUrl: '/demo/pets/pickles.jpg' },
-      { id: 'p8', name: 'Smokey', imageUrl: '/demo/pets/smokey.jpg' }
+      { id: 'p7', name: 'Pickles' },
+      { id: 'p8', name: 'Smokey' }
     ]
   },
   {
@@ -89,7 +88,7 @@ const clients: DemoClient[] = [
     lastName: 'Lee',
     email: 'sam@cool.wow',
     accountStanding: 'past due',
-    pets: [{ id: 'p9', name: 'Olive', imageUrl: '/demo/pets/olive.jpg' }]
+    pets: [{ id: 'p9', name: 'Olive' }]
   },
   {
     id: 'c8',
@@ -97,7 +96,7 @@ const clients: DemoClient[] = [
     lastName: 'Vos',
     email: 'tieme@cool.wow',
     accountStanding: 'good',
-    pets: [{ id: 'p10', name: 'Waffles', imageUrl: '/demo/pets/waffles.jpg' }]
+    pets: [{ id: 'p10', name: 'Waffles' }]
   },
   {
     id: 'c9',
@@ -105,7 +104,7 @@ const clients: DemoClient[] = [
     lastName: 'Fox',
     email: 'joseph@cool.wow',
     accountStanding: 'good',
-    pets: [{ id: 'p11', name: 'Ziggy', imageUrl: '/demo/pets/ziggy.jpg' }]
+    pets: [{ id: 'p11', name: 'Ziggy' }]
   }
 ]
 
@@ -181,13 +180,8 @@ const columns: TableColumn<DemoClient>[] = [
   { id: 'actions' }
 ]
 
-// The real app's single menu item plus a few plausible actions; all inert.
-const rowMenuItems = [
-  { label: 'Open client account', icon: 'i-lucide-info' },
-  { label: 'New appointment', icon: 'i-lucide-calendar-plus' },
-  { label: 'New invoice', icon: 'i-lucide-receipt' },
-  { label: 'Archive client', icon: 'i-lucide-archive' }
-]
+// The real app's single menu item; inert here.
+const rowMenuItems = [{ label: 'Open client account', icon: 'i-lucide-info' }]
 
 function onRowSelect() {
   // Rows navigate to the client profile in the real app; inert in the demo.
@@ -239,7 +233,7 @@ function onRowSelect() {
                 :content="{ side: 'top' }"
                 arrow
               >
-                <UAvatar :src="pet.imageUrl" :alt="pet.name" size="sm" />
+                <UAvatar :alt="pet.name" size="sm" />
               </UTooltip>
             </UAvatarGroup>
           </template>

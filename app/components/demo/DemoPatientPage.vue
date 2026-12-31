@@ -26,7 +26,6 @@ interface DemoPet {
   dobInput: string
   dobLabel: string
   hasAppointmentToday: boolean
-  imageUrl: string
 }
 
 interface DemoTab {
@@ -109,8 +108,7 @@ const pets: DemoPet[] = [
     weightKg: 29.5,
     dobInput: '2022-03-14',
     dobLabel: '3/14/2022',
-    hasAppointmentToday: true,
-    imageUrl: '/demo/pets/biscuit.jpg'
+    hasAppointmentToday: true
   },
   {
     id: 'clementine',
@@ -124,8 +122,7 @@ const pets: DemoPet[] = [
     weightKg: 3.8,
     dobInput: '2023-05-02',
     dobLabel: '5/2/2023',
-    hasAppointmentToday: false,
-    imageUrl: '/demo/pets/mochi.jpg'
+    hasAppointmentToday: false
   },
   {
     id: 'waffles',
@@ -139,8 +136,7 @@ const pets: DemoPet[] = [
     weightKg: 12.8,
     dobInput: '2024-01-20',
     dobLabel: '1/20/2024',
-    hasAppointmentToday: false,
-    imageUrl: '/demo/pets/waffles.jpg'
+    hasAppointmentToday: false
   }
 ]
 
@@ -257,7 +253,7 @@ const ledgerEvents: DemoLedgerEvent[] = [
   {
     id: 'l2',
     typeLabel: 'Payment Recorded',
-    title: 'Visa •••• 4242',
+    title: 'Manual Payment',
     dateLabel: 'Apr 2, 2026, 10:12 AM',
     pastDue: false,
     deltaLabel: '-$85.00',
@@ -409,7 +405,7 @@ function onPanelClose() {
             @click="selectPet(pet.id)"
           >
             <div class="flex items-center gap-4">
-              <UAvatar :src="pet.imageUrl" :alt="pet.name" size="lg" icon="i-lucide-paw-print" />
+              <UAvatar :alt="pet.name" size="lg" icon="i-lucide-paw-print" />
               <div class="flex flex-col items-start">
                 <div class="text-md flex flex-wrap items-center gap-1">
                   <span :class="pet.id === selectedPetId ? 'font-bold' : 'font-medium'">{{ pet.name }}</span>
@@ -505,7 +501,6 @@ function onPanelClose() {
           <div v-if="selectedPet" class="form-template">
             <div class="flex flex-col gap-6 p-6">
               <UAvatar
-                :src="selectedPet.imageUrl"
                 :alt="selectedPet.name"
                 size="3xl"
                 class="mx-auto h-32 w-32 rounded-full object-cover text-3xl"

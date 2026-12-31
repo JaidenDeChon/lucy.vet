@@ -6,18 +6,18 @@ seo:
 sections:
   - id: scheduling
     title: Keeps you on schedule
-    description: Intuitive scheduling tools that help clinics manage appointments, resources, and patient flow with ease.
+    description: Intuitive scheduling tools that help clinics manage appointments with ease.
     orientation: horizontal
     demo: calendar
     features:
       - name: Scheduling forms for new and returning patients
         description: Flexible scheduling forms that capture all necessary information for both new and returning patients.
         icon: i-lucide-calendar
-      - name: Automated reminders
-        description: Text and email reminders that reduce no-shows and keep pet owners informed.
-        icon: i-lucide-bell-ring
-      - name: Team availability controls
-        description: Assign staff, rooms, and equipment to appointments with clear visibility into availability and conflicts.
+      - name: Visit status
+        description: Mark each visit as checked in, in progress, in recovery, or awaiting discharge.
+        icon: i-lucide-list-checks
+      - name: A vet on every visit
+        description: Put a vet on each appointment, with a warning when they're already booked.
         icon: i-lucide-users
   - id: records
     title: Medical records built for real exam-room work
@@ -29,8 +29,8 @@ sections:
       - name: Unified patient timelines
         description: Comprehensive timelines that bring together medical history, treatments, and communications in one place.
         icon: i-lucide-file-heart
-      - name: Fast SOAP templates
-        description: Reusable templates that help clinicians document routine visits consistently.
+      - name: Notes on every visit
+        description: Write notes on each visit and link them to the pets they're about.
         icon: i-lucide-file-text
       - name: Secure cloud access
         description: Access patient records from any device without local server maintenance overhead.
@@ -45,10 +45,10 @@ sections:
         description: Turn completed treatments into invoices with fewer manual handoffs.
         icon: i-lucide-credit-card
       - name: Inventory visibility
-        description: Track stock levels, purchase needs, and usage across medications and supplies.
+        description: Track stock levels, expiration dates, and what to reorder across medications and supplies.
         icon: i-lucide-package
       - name: Post-visit follow-up tools
-        description: Tools for care instructions, reminders, and outreach that help clinics stay connected after the appointment.
+        description: Log every call and message with a client, and share visit notes with them, so clinics stay connected after the appointment.
         icon: i-lucide-message-square-heart
   - id: parents
     title: Engage pet parents with tools that fit their needs

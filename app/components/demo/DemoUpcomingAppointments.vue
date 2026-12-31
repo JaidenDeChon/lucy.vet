@@ -15,7 +15,6 @@ interface DemoAppointment {
   petName: string
   time: string
   checkedIn: boolean
-  imageUrl?: string
   sex: 'male' | 'female'
   species: 'dog' | 'cat'
   breed: string
@@ -42,7 +41,6 @@ const appointments: DemoAppointment[] = [
     petName: 'Waffles',
     time: '9:30 AM',
     checkedIn: false,
-    imageUrl: '/demo/pets/waffles.jpg',
     sex: 'male',
     species: 'dog',
     breed: 'Corgi',
@@ -54,7 +52,6 @@ const appointments: DemoAppointment[] = [
     petName: 'Miso',
     time: '10:15 AM',
     checkedIn: true,
-    imageUrl: '/demo/pets/miso.jpg',
     sex: 'female',
     species: 'cat',
     breed: 'Siamese',
@@ -103,7 +100,6 @@ const cardShadow =
         <div class="flex flex-col gap-3">
           <div class="flex items-start gap-3 flex-1 min-w-0">
             <UAvatar
-              :src="appt.imageUrl"
               :alt="appt.petName"
               size="lg"
               icon="i-lucide-paw-print"

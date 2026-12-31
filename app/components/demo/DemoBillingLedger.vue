@@ -133,7 +133,7 @@ const groups: LedgerGroup[] = [
         id: 'dental-payment',
         badge: 'Payment Received',
         timestamp: 'Jun 21, 2026, 3:20 PM',
-        label: 'Card Payment',
+        label: 'Manual Payment',
         delta: '-$60.00',
         running: '$180.00',
         depth: 1
@@ -160,7 +160,7 @@ const groups: LedgerGroup[] = [
         id: 'microchip-payment',
         badge: 'Payment Received',
         timestamp: 'Jun 25, 2026, 9:30 AM',
-        label: 'Payment at Checkout',
+        label: 'Manual Payment',
         delta: '-$45.00',
         running: '$180.00',
         depth: 1

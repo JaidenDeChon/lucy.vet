@@ -8,9 +8,9 @@ hero:
   badge:
     label: Now in Pre-Alpha
   links:
-    - label: Watch the demo
+    - label: See it in action
       icon: i-lucide-arrow-down
-      to: "#watch-the-demo"
+      to: "#preview"
       size: xl
     - label: Get started
       icon: i-lucide-user-plus
@@ -20,6 +20,7 @@ hero:
       to: /get-started
 sections:
   - title: Built for veterinary clinics
+    id: preview
     description: From solo practitioners to multi-location hospitals, Lucy VPMS scales with your practice and adapts to your unique workflows.
     orientation: horizontal
     demo: clinic-showcase
@@ -28,13 +29,13 @@ sections:
         description: Store and access patient records, treatment history, and medical notes securely in the cloud.
         icon: i-lucide-database
       - name: Appointment scheduling
-        description: Intuitive calendar interface for booking appointments, managing availability, and sending automated reminders.
+        description: Intuitive calendar interface for booking appointments and seeing your clinic's month at a glance.
         icon: i-lucide-calendar
       - name: Streamlined billing
-        description: Generate invoices, process payments, and manage subscriptions with our integrated billing system.
+        description: Generate invoices and keep every charge, payment, and refund together in one billing ledger.
         icon: i-lucide-credit-card
       - name: Inventory management
-        description: Track medications, supplies, and equipment with real-time inventory management and low stock alerts.
+        description: Track medications, supplies, and equipment, with low stock alerts.
         icon: i-lucide-box
 
   - title: Designed for zero friction
@@ -54,23 +55,21 @@ sections:
         description: No software to install or maintain. Always up-to-date with the latest features and security patches.
         icon: i-lucide-globe
 
-demo:
-  title: Watch the demo
 features:
-  title: Everything you need to run your practice
-  description: Stop overpaying for lesser tools. Lucy VPMS combines all the essential features you need to manage your veterinary practice in one powerful, easy-to-use platform.
+  title: Run your practice from one place
+  description: Stop overpaying for lesser tools. Lucy VPMS combines scheduling, patient records, billing, and inventory in one powerful, easy-to-use platform.
   items:
     - title: Patient Records
       description: Securely store and access patient information, treatment history, and medical notes in the cloud.
       icon: i-lucide-database
     - title: Appointment Scheduling
-      description: Intuitive calendar interface for booking appointments, managing availability, and sending automated reminders.
+      description: Intuitive calendar interface for booking appointments and seeing your clinic's month at a glance.
       icon: i-lucide-calendar
     - title: Billing & Invoicing
-      description: Generate invoices, process payments, and manage subscriptions with our integrated billing system.
+      description: Generate invoices and keep every charge, payment, and refund together in one billing ledger.
       icon: i-lucide-credit-card
     - title: Inventory Management
-      description: Track medications, supplies, and equipment with real-time inventory management and low stock alerts.
+      description: Track medications, supplies, and equipment, with low stock alerts.
       icon: i-lucide-box
     - title: Cloud-based Access
       description: Access your practice management system from anywhere, on any device, with secure cloud hosting.
@@ -145,11 +144,11 @@ testimonials:
           src: https://i.pravatar.cc/120?img=14
 cta:
   title: Ready for an amazing VPMS?
-  description: Watch the demo today and see how Lucy VPMS can transform your veterinary practice. 
+  description: Ask for a guided demo and see how Lucy VPMS fits your veterinary practice.
   links:
-    - label: Watch the demo
-      to: "#watch-the-demo"
-      icon: i-lucide-arrow-up
+    - label: Ask for a demo
+      to: /get-started#join
+      icon: i-lucide-calendar-plus
     - label: Get started
       to: /get-started
       variant: subtle
