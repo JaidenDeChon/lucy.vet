@@ -26,11 +26,16 @@ const petLine = (pet: SamplePet) =>
 const openPet = (pet?: SamplePet) =>
   navigateTo(linkTo('patients', { client: client.id, pet: pet?.id }))
 
-// On a phone the record sits below the pets, so opening one moves there.
+// Opening a record moves focus to it. On smaller screens it sits below the pets,
+// so the page scrolls there too.
+const petList = useTemplateRef<HTMLElement>('petList')
 const details = useTemplateRef<HTMLElement>('details')
 watch(petId, async () => {
   await nextTick()
-  details.value?.focus()
+  if (!details.value || !petList.value) return
+  details.value.focus({ preventScroll: true })
+  const isBelowPets = details.value.offsetTop > petList.value.offsetTop
+  if (isBelowPets) details.value.scrollIntoView({ block: 'start' })
 })
 </script>
 
@@ -54,6 +59,7 @@ watch(petId, async () => {
 
   <div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
     <section
+      ref="petList"
       aria-label="Pets"
       class="flex min-w-0 flex-col gap-3"
     >
@@ -103,7 +109,7 @@ watch(petId, async () => {
       ref="details"
       tabindex="-1"
       aria-labelledby="sample-details"
-      class="min-w-0 rounded-lg border border-default bg-panel outline-none"
+      class="min-w-0 scroll-mt-4 rounded-lg border border-default bg-panel outline-none"
     >
       <div class="flex min-h-14 items-center gap-1.5 border-b border-default px-4 sm:px-6">
         <UButton

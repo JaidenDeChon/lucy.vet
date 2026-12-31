@@ -31,6 +31,14 @@ const isOpen = computed({
   }
 })
 
+// A client with one pet needs no choosing.
+function chooseOnlyPet() {
+  const [only, ...others] = petOptions.value
+  petIds.value = only && !others.length ? [only.value] : []
+}
+
+watch(clientId, chooseOnlyPet)
+
 watch(clinic.booking, (booking) => {
   if (!booking) return
   const start = new Date(booking.day)
@@ -40,7 +48,7 @@ watch(clinic.booking, (booking) => {
   procedure.value = undefined
   durationMinutes.value = DEFAULT_DURATION_MINUTES
   clientId.value = booking.clientId
-  petIds.value = []
+  chooseOnlyPet()
   error.value = ''
 })
 
@@ -61,12 +69,6 @@ const petOptions = computed(() =>
         .map(({ id, name }) => ({ value: id, label: name }))
     : []
 )
-
-// A client with one pet needs no choosing.
-watch(clientId, () => {
-  const [only, ...others] = petOptions.value
-  petIds.value = only && !others.length ? [only.value] : []
-})
 
 function save() {
   if (!clientId.value || !petIds.value.length) {

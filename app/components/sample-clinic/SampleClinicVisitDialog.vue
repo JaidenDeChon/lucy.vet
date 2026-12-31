@@ -62,6 +62,10 @@ const durationOptions = computed(() =>
       ]
 )
 
+// Adding or deleting a note removes the button that had focus, so focus goes to
+// the notes' heading.
+const notesHeading = useTemplateRef<HTMLElement>('notesHeading')
+
 const petOptions = computed(() =>
   (visit.value?.petIds ?? []).map((id) => ({
     value: id,
@@ -75,19 +79,21 @@ function startNote() {
   isAddingNote.value = true
 }
 
+function closeNote() {
+  isAddingNote.value = false
+  notesHeading.value?.focus()
+}
+
 function saveNote() {
   const content = noteText.value.trim()
   if (!visit.value || !content) return
   clinic.addVisitNote(visit.value.id, { content, petIds: notePetIds.value })
-  isAddingNote.value = false
+  closeNote()
 }
-
-const notesHeading = useTemplateRef<HTMLElement>('notesHeading')
 
 function removeNote(noteId: string) {
   if (!visit.value) return
   clinic.removeVisitNote(visit.value.id, noteId)
-  // The button that had focus is gone with its note.
   notesHeading.value?.focus()
 }
 
@@ -171,7 +177,7 @@ function save() {
             id="sample-visit-notes"
             ref="notesHeading"
             tabindex="-1"
-            class="text-sm font-semibold text-highlighted"
+            class="rounded text-sm font-semibold text-highlighted focus-ring"
           >
             Notes
           </h3>
@@ -211,7 +217,7 @@ function save() {
               color="neutral"
               variant="ghost"
               size="sm"
-              @click="isAddingNote = false"
+              @click="closeNote"
             />
             <UButton
               type="submit"

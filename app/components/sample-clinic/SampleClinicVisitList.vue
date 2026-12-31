@@ -73,7 +73,7 @@ const firstPet = (visit: SampleAppointment) => petById(visit.petIds[0] ?? '')
           </span>
         </span>
 
-        <span class="flex flex-wrap items-center gap-2 sm:justify-end">
+        <span class="flex flex-wrap items-center gap-2 sm:shrink-0 sm:flex-col sm:items-end">
           <UBadge
             :color="appointmentTypeColor(visit.type)"
             variant="soft"

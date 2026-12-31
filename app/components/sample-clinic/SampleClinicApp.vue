@@ -110,7 +110,7 @@ watch([view, clientId], async () => {
         </template>
       </UDashboardSidebar>
 
-      <UDashboardPanel :ui="{ root: 'min-h-0' }">
+      <UDashboardPanel :ui="{ root: 'min-h-0', body: '[scrollbar-gutter:stable]' }">
         <template #header>
           <UDashboardNavbar
             as="header"
@@ -131,7 +131,7 @@ watch([view, clientId], async () => {
                 color="neutral"
                 variant="soft"
                 aria-label="New Appointment"
-                @click="clinic.bookVisit()"
+                @click="clinic.bookVisit(new Date(), client?.id)"
               >
                 <span class="hidden sm:inline">New Appointment</span>
               </UButton>
