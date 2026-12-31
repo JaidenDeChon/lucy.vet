@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 import { Glob } from 'bun'
-import { addDays, startOfDay } from '~/utils/sample-clinic/format'
+import { addDays, startOfDay } from '../app/utils/sample-clinic/format'
 import {
   groupLedger,
   ledgerBalance,
   openInvoiceBalances
-} from '~/utils/sample-clinic/ledger'
-import { buildSampleClinic } from '~/utils/sample-clinic/seed'
+} from '../app/utils/sample-clinic/ledger'
+import { buildSampleClinic } from '../app/utils/sample-clinic/seed'
 
 const NOW = new Date(2027, 1, 28, 8, 15)
 

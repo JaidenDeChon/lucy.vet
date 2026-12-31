@@ -10,7 +10,7 @@
     "lint": "biome ci .",
     "format": "biome check --write .",
     "typecheck": "nuxt typecheck",
-    "test": "bun test --tsconfig-override=.nuxt/tsconfig.app.json"
+    "test": "bun test"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.100",

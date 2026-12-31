@@ -1,4 +1,4 @@
-import { MANUAL_PAYMENT_LABEL } from '~/utils/demo'
+import { MANUAL_PAYMENT_LABEL } from '../demo'
 import { SAMPLE_CLINIC_FEATURES } from './features'
 import { addDays, startOfDay } from './format'
 import { SAMPLE_CLIENTS, SAMPLE_PETS } from './people'
