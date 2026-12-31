@@ -20,8 +20,11 @@ const toast = useToast()
 
 const NOTE_ROWS = 3
 
+// Stays on the last opened visit, so the dialog keeps its content while it
+// closes.
+const shownVisitId = ref<string | null>(null)
 const visit = computed(() =>
-  clinic.appointments.value.find(({ id }) => id === clinic.openVisitId.value)
+  clinic.data.appointments.find(({ id }) => id === shownVisitId.value)
 )
 
 const scheduledAt = ref('')
@@ -36,13 +39,15 @@ const noteText = ref('')
 const notePetIds = ref<string[]>([])
 
 const isOpen = computed({
-  get: () => visit.value !== undefined,
+  get: () => clinic.openVisitId.value !== null,
   set: (open) => {
     if (!open) clinic.openVisitId.value = null
   }
 })
 
-watch(clinic.openVisitId, () => {
+watch(clinic.openVisitId, (openedId) => {
+  if (!openedId) return
+  shownVisitId.value = openedId
   if (!visit.value) return
   scheduledAt.value = toDateTimeInput(visit.value.scheduledAt)
   type.value = visit.value.type
