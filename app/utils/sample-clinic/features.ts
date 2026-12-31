@@ -16,6 +16,8 @@ export const SAMPLE_CLINIC_FEATURES = {
   communicationLog: true,
   /** Notes on each visit. */
   visitNotes: true,
+  /** A vet on each visit, and the double booking warning. */
+  visitVet: true,
   /** Entries that mention the pet parent portal. */
   petParentPortal: false
 } satisfies Record<string, boolean>

@@ -86,7 +86,7 @@ const cards = computed(() =>
           />
         </span>
       </template>
-      <p class="text-2xl font-semibold tabular-nums text-highlighted">
+      <p class="mt-auto text-2xl font-semibold tabular-nums text-highlighted">
         {{ card.value }}
       </p>
     </UPageCard>

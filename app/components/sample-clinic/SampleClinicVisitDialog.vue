@@ -9,8 +9,10 @@ import {
 import type {
   AppointmentStatus,
   AppointmentType,
-  ProcedureType
+  ProcedureType,
+  Vet
 } from '~/utils/sample-clinic/types'
+import { vetClashes } from '~/utils/sample-clinic/vets'
 
 const clinic = useSampleClinic()
 const { linkTo } = useSampleClinicView()
@@ -27,6 +29,7 @@ const type = ref<AppointmentType>('Routine Checkup')
 const status = ref<AppointmentStatus>('scheduled')
 const procedure = ref<ProcedureType>()
 const durationMinutes = ref(0)
+const vet = ref<Vet | null>(null)
 
 const isAddingNote = ref(false)
 const noteText = ref('')
@@ -46,8 +49,22 @@ watch(clinic.openVisitId, () => {
   status.value = visit.value.status
   procedure.value = visit.value.procedure ?? undefined
   durationMinutes.value = visit.value.durationMinutes
+  vet.value = visit.value.vet
   isAddingNote.value = false
 })
+
+const clashes = computed(() =>
+  vetClashes(
+    {
+      id: visit.value?.id,
+      vet: vet.value,
+      status: status.value,
+      scheduledAt: new Date(scheduledAt.value),
+      durationMinutes: durationMinutes.value
+    },
+    clinic.data.appointments
+  )
+)
 
 // Some sample visits have a length the booking list doesn't offer.
 const durationOptions = computed(() =>
@@ -104,7 +121,8 @@ function save() {
     type: type.value,
     status: status.value,
     procedure: procedure.value ?? null,
-    durationMinutes: durationMinutes.value
+    durationMinutes: durationMinutes.value,
+    vet: vet.value
   })
   isOpen.value = false
   toast.add({
@@ -165,6 +183,11 @@ function save() {
             class="w-full"
           />
         </UFormField>
+        <SampleClinicVisitVet
+          v-if="clinic.features.visitVet"
+          v-model="vet"
+          :clashes="clashes"
+        />
       </form>
 
       <section
@@ -286,7 +309,7 @@ function save() {
       <UButton
         type="submit"
         form="edit-visit"
-        label="Save Changes"
+        :label="clashes.length ? 'Save Anyway' : 'Save Changes'"
       />
     </template>
   </UModal>

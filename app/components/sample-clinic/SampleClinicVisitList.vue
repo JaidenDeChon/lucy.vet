@@ -16,7 +16,7 @@ defineProps<{
   showDate?: boolean
 }>()
 
-const { petById, petNames, openVisit } = useSampleClinic()
+const { features, petById, petNames, openVisit } = useSampleClinic()
 const firstPet = (visit: SampleAppointment) => petById(visit.petIds[0] ?? '')
 </script>
 
@@ -39,7 +39,7 @@ const firstPet = (visit: SampleAppointment) => petById(visit.petIds[0] ?? '')
     >
       <button
         type="button"
-        class="flex w-full flex-col gap-3 rounded-lg border border-default p-3 text-left transition-colors duration-100 hover:border-primary/60 hover:bg-hover focus-ring sm:flex-row sm:items-start sm:justify-between sm:p-4"
+        class="card-button flex w-full flex-col gap-3 border-default p-3 hover:border-primary/60 hover:bg-hover sm:flex-row sm:items-start sm:justify-between sm:p-4"
         @click="openVisit(visit.id)"
       >
         <span class="flex min-w-0 items-start gap-3">
@@ -73,7 +73,15 @@ const firstPet = (visit: SampleAppointment) => petById(visit.petIds[0] ?? '')
           </span>
         </span>
 
-        <span class="flex flex-wrap items-center gap-2 sm:shrink-0 sm:flex-col sm:items-end">
+        <!-- Below the pet's name on phones, past the picture. -->
+        <span class="flex flex-wrap items-center gap-2 ps-12 sm:shrink-0 sm:flex-col sm:items-end sm:ps-0">
+          <UBadge
+            v-if="features.visitVet && visit.vet"
+            :label="visit.vet"
+            icon="i-lucide-stethoscope"
+            color="neutral"
+            variant="soft"
+          />
           <UBadge
             :color="appointmentTypeColor(visit.type)"
             variant="soft"

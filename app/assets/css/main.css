@@ -43,6 +43,11 @@
   @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
 }
 
+/* A card that is one big button. It brings its own colors and padding. */
+@utility card-button {
+  @apply rounded-lg border text-left transition-colors duration-100 focus-ring;
+}
+
 html {
   scroll-behavior: smooth;
 }

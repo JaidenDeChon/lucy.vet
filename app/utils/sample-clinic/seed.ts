@@ -535,7 +535,7 @@ const LEDGER: LedgerRowSeed[] = [
     'quote_created',
     'Annual Wellness Exam',
     6500,
-    3
+    36
   ],
   [
     'invoice-smith',
@@ -543,7 +543,7 @@ const LEDGER: LedgerRowSeed[] = [
     'invoice_issued',
     'Annual Wellness Exam',
     6500,
-    2,
+    35,
     'quote-smith'
   ],
   [
@@ -552,7 +552,7 @@ const LEDGER: LedgerRowSeed[] = [
     'payment_received',
     MANUAL_PAYMENT_LABEL,
     3000,
-    1,
+    12,
     'invoice-smith'
   ],
   [
@@ -561,7 +561,7 @@ const LEDGER: LedgerRowSeed[] = [
     'adjustment',
     'Courtesy adjustment',
     -500,
-    1,
+    12,
     'invoice-smith',
     'Courtesy billing adjustment'
   ]
@@ -688,6 +688,14 @@ const ALERTS: AlertRow[] = [
   ]
 ]
 
+/** Visits with the relief vet. The main vet has the rest. */
+const RELIEF_VET_VISITS = new Set([
+  'visit-mama',
+  'visit-elvis',
+  'visit-zuko',
+  'visit-iroh'
+])
+
 /** When in the day each kind of billing entry was made. */
 const LEDGER_TIME: Record<LedgerEventType, string> = {
   quote_created: '9:30',
@@ -723,6 +731,7 @@ function buildVisit(row: VisitRow, now: Date): SampleAppointment {
     procedure,
     durationMinutes: minutes,
     status,
+    vet: RELIEF_VET_VISITS.has(id) ? 'Relief Vet' : 'Main Vet',
     notes: notes.map(
       ([content, author, notePetIds], index): VisitNote => ({
         id: `${id}-note-${index}`,

@@ -47,6 +47,9 @@ export type AlertType = 'info' | 'critical'
 
 export type StaffRole = 'Admin' | 'Veterinarian' | 'Vet tech' | 'Front desk'
 
+/** Who a visit is with. The app shows staff names here. */
+export type Vet = 'Main Vet' | 'Relief Vet'
+
 export interface SampleClient {
   id: string
   firstName: string
@@ -93,6 +96,7 @@ export interface SampleAppointment {
   procedure: ProcedureType | null
   durationMinutes: number
   status: AppointmentStatus
+  vet: Vet | null
   notes: VisitNote[]
 }
 

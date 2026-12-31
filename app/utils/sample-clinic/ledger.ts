@@ -19,6 +19,9 @@ export interface LedgerGroup {
 
 type EventsById = ReadonlyMap<string, LedgerEvent>
 
+const indexById = (ledger: readonly LedgerEvent[]): EventsById =>
+  new Map(ledger.map((event) => [event.id, event]))
+
 const parentOf = (event: LedgerEvent, events: EventsById) =>
   event.referencesId ? events.get(event.referencesId) : undefined
 
@@ -53,7 +56,7 @@ function ancestorsOf(event: LedgerEvent, events: EventsById): LedgerEvent[] {
 export function openInvoiceBalances(
   ledger: readonly LedgerEvent[]
 ): Map<string, number> {
-  const events = new Map(ledger.map((event) => [event.id, event]))
+  const events = indexById(ledger)
   const balances = new Map<string, number>()
 
   for (const event of ledger) {
@@ -71,7 +74,7 @@ export function openInvoiceBalances(
 }
 
 export const ledgerBalance = (ledger: readonly LedgerEvent[]) => {
-  const events = new Map(ledger.map((event) => [event.id, event]))
+  const events = indexById(ledger)
   return ledger.reduce((total, event) => total + deltaOf(event, events), 0)
 }
 
@@ -80,7 +83,7 @@ export const ledgerBalance = (ledger: readonly LedgerEvent[]) => {
  * that follow it nested underneath, newest group first.
  */
 export function groupLedger(ledger: readonly LedgerEvent[]): LedgerGroup[] {
-  const events = new Map(ledger.map((event) => [event.id, event]))
+  const events = indexById(ledger)
   const openInvoices = openInvoiceBalances(ledger)
   const groups = new Map<string, LedgerGroup>()
   let balanceCents = 0

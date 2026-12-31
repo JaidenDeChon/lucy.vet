@@ -7,8 +7,10 @@ import {
 } from '~/utils/sample-clinic/labels'
 import type {
   AppointmentType,
-  ProcedureType
+  ProcedureType,
+  Vet
 } from '~/utils/sample-clinic/types'
+import { vetClashes } from '~/utils/sample-clinic/vets'
 
 const clinic = useSampleClinic()
 const toast = useToast()
@@ -22,6 +24,7 @@ const procedure = ref<ProcedureType>()
 const durationMinutes = ref(DEFAULT_DURATION_MINUTES)
 const clientId = ref<string>()
 const petIds = ref<string[]>([])
+const vet = ref<Vet | null>(null)
 const error = ref('')
 
 const isOpen = computed({
@@ -48,6 +51,7 @@ watch(clinic.booking, (booking) => {
   procedure.value = undefined
   durationMinutes.value = DEFAULT_DURATION_MINUTES
   clientId.value = booking.clientId
+  vet.value = null
   chooseOnlyPet()
   error.value = ''
 })
@@ -70,6 +74,18 @@ const petOptions = computed(() =>
     : []
 )
 
+const clashes = computed(() =>
+  vetClashes(
+    {
+      vet: vet.value,
+      status: 'scheduled',
+      scheduledAt: new Date(scheduledAt.value),
+      durationMinutes: durationMinutes.value
+    },
+    clinic.data.appointments
+  )
+)
+
 function save() {
   if (!clientId.value || !petIds.value.length) {
     error.value = 'Choose a client and at least one pet.'
@@ -81,7 +97,8 @@ function save() {
     scheduledAt: new Date(scheduledAt.value),
     type: type.value,
     procedure: type.value === 'Procedure' ? (procedure.value ?? null) : null,
-    durationMinutes: durationMinutes.value
+    durationMinutes: durationMinutes.value,
+    vet: vet.value
   })
   isOpen.value = false
   toast.add({
@@ -180,6 +197,11 @@ function save() {
         >
           This client has no pets yet. Add one on their page first.
         </p>
+        <SampleClinicVisitVet
+          v-if="clinic.features.visitVet"
+          v-model="vet"
+          :clashes="clashes"
+        />
       </form>
     </template>
 
@@ -193,7 +215,7 @@ function save() {
       <UButton
         type="submit"
         form="book-visit"
-        label="Create Appointment"
+        :label="clashes.length ? 'Create Anyway' : 'Create Appointment'"
       />
     </template>
   </UModal>
