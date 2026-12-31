@@ -94,7 +94,7 @@ const groups: LedgerGroup[] = [
         id: 'wellness-payment',
         badge: 'Payment Received',
         timestamp: 'Jun 19, 2026, 2:30 PM',
-        label: 'Manual Payment',
+        label: MANUAL_PAYMENT_LABEL,
         delta: '-$60.00',
         running: '$5.00',
         depth: 2
@@ -133,7 +133,7 @@ const groups: LedgerGroup[] = [
         id: 'dental-payment',
         badge: 'Payment Received',
         timestamp: 'Jun 21, 2026, 3:20 PM',
-        label: 'Manual Payment',
+        label: MANUAL_PAYMENT_LABEL,
         delta: '-$60.00',
         running: '$180.00',
         depth: 1
@@ -160,7 +160,7 @@ const groups: LedgerGroup[] = [
         id: 'microchip-payment',
         badge: 'Payment Received',
         timestamp: 'Jun 25, 2026, 9:30 AM',
-        label: 'Manual Payment',
+        label: MANUAL_PAYMENT_LABEL,
         delta: '-$45.00',
         running: '$180.00',
         depth: 1
@@ -171,7 +171,7 @@ const groups: LedgerGroup[] = [
     kind: 'single',
     id: 'account-payment',
     badge: 'Payment Received',
-    title: 'Manual Payment',
+    title: MANUAL_PAYMENT_LABEL,
     clientId: 'mnop3456',
     timestamp: 'Jun 27, 2026, 4:12 PM',
     delta: '-$120.00',

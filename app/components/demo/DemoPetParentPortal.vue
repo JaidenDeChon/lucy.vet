@@ -66,7 +66,7 @@ const activeTab = ref<PortalTab>('home')
       </div>
 
       <div
-        class="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]"
+        class="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         tabindex="0"
         role="region"
         aria-label="Pet parent portal preview"

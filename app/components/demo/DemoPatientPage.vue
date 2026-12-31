@@ -253,7 +253,7 @@ const ledgerEvents: DemoLedgerEvent[] = [
   {
     id: 'l2',
     typeLabel: 'Payment Recorded',
-    title: 'Manual Payment',
+    title: MANUAL_PAYMENT_LABEL,
     dateLabel: 'Apr 2, 2026, 10:12 AM',
     pastDue: false,
     deltaLabel: '-$85.00',
