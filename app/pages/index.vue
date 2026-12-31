@@ -201,6 +201,7 @@ useSeoMeta({
     <UPageSection
       v-for="(section, index) in page.sections"
       :id="section.id"
+      class="scroll-mt-(--ui-header-height)"
       :key="index"
       :title="section.title"
       :description="section.description"

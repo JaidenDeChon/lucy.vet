@@ -192,7 +192,12 @@ function onRowSelect() {
           :columns="columns"
           sticky
           class="bg-elevated/20 rounded-md border border-default"
-          :ui="{ thead: 'bg-elevated', tr: 'cursor-pointer' }"
+          :ui="{
+            thead: 'bg-elevated',
+            tr: 'cursor-pointer',
+            th: 'max-sm:px-2.5',
+            td: 'max-sm:px-2.5'
+          }"
           @select="onRowSelect"
         >
           <template #lastName-cell="{ row }">
