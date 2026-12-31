@@ -3,9 +3,15 @@ import { SAMPLE_CLINIC_FEATURES } from '~/utils/sample-clinic/features'
 const VIEWS = ['home', 'patients', 'calendar', 'inventory', 'billing'] as const
 export type SampleClinicView = (typeof VIEWS)[number]
 
-const isAvailable = (view: SampleClinicView) =>
-  !(view in SAMPLE_CLINIC_FEATURES) ||
-  SAMPLE_CLINIC_FEATURES[view as keyof typeof SAMPLE_CLINIC_FEATURES]
+const AVAILABLE: Record<SampleClinicView, boolean> = {
+  home: true,
+  patients: true,
+  calendar: SAMPLE_CLINIC_FEATURES.calendar,
+  inventory: SAMPLE_CLINIC_FEATURES.inventory,
+  billing: SAMPLE_CLINIC_FEATURES.billing
+}
+
+const isAvailable = (view: SampleClinicView) => AVAILABLE[view]
 
 const one = (value: unknown) => (typeof value === 'string' ? value : null)
 

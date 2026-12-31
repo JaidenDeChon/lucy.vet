@@ -38,6 +38,11 @@
   );
 }
 
+/* The focus outline for hand-built buttons, such as cards and calendar chips. */
+@utility focus-ring {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+}
+
 html {
   scroll-behavior: smooth;
 }

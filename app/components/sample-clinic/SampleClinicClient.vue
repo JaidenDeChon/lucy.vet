@@ -68,7 +68,7 @@ watch(petId, async () => {
         v-for="pet in pets"
         :key="pet.id"
         type="button"
-        class="flex w-full flex-col gap-3 rounded-lg border p-4 text-left text-sm transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-6"
+        class="flex w-full flex-col gap-3 rounded-lg border p-4 text-left text-sm transition-colors duration-100 focus-ring sm:px-6"
         :class="pet.id === selectedPet?.id
           ? 'border-primary bg-selected'
           : 'border-default bg-panel hover:bg-hover'"

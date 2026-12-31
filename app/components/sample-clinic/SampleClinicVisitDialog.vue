@@ -82,6 +82,15 @@ function saveNote() {
   isAddingNote.value = false
 }
 
+const notesHeading = useTemplateRef<HTMLElement>('notesHeading')
+
+function removeNote(noteId: string) {
+  if (!visit.value) return
+  clinic.removeVisitNote(visit.value.id, noteId)
+  // The button that had focus is gone with its note.
+  notesHeading.value?.focus()
+}
+
 function save() {
   if (!visit.value) return
   clinic.updateAppointment(visit.value.id, {
@@ -160,6 +169,8 @@ function save() {
         <div class="flex items-center justify-between border-b border-default pb-2">
           <h3
             id="sample-visit-notes"
+            ref="notesHeading"
+            tabindex="-1"
             class="text-sm font-semibold text-highlighted"
           >
             Notes
@@ -244,7 +255,7 @@ function save() {
               variant="ghost"
               size="xs"
               :aria-label="`Delete note by ${note.author}, ${formatDateTime(note.createdAt)}`"
-              @click="clinic.removeVisitNote(visit.id, note.id)"
+              @click="removeNote(note.id)"
             />
           </div>
         </article>

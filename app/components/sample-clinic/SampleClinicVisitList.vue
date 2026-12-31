@@ -39,7 +39,7 @@ const firstPet = (visit: SampleAppointment) => petById(visit.petIds[0] ?? '')
     >
       <button
         type="button"
-        class="flex w-full flex-col gap-3 rounded-lg border border-default p-3 text-left transition-colors duration-100 hover:border-primary/60 hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex-row sm:items-start sm:justify-between sm:p-4"
+        class="flex w-full flex-col gap-3 rounded-lg border border-default p-3 text-left transition-colors duration-100 hover:border-primary/60 hover:bg-hover focus-ring sm:flex-row sm:items-start sm:justify-between sm:p-4"
         @click="openVisit(visit.id)"
       >
         <span class="flex min-w-0 items-start gap-3">

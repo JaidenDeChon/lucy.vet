@@ -1,7 +1,6 @@
 import { MANUAL_PAYMENT_LABEL } from '~/utils/demo'
 import { SAMPLE_CLINIC_FEATURES } from './features'
 import { addDays, startOfDay } from './format'
-import { FINISHED_STATUSES } from './labels'
 import { SAMPLE_CLIENTS, SAMPLE_PETS } from './people'
 import type {
   AppointmentStatus,
@@ -394,12 +393,10 @@ type LedgerRowSeed = [
   type: LedgerEventType,
   label: string,
   amountCents: number,
-  hoursAgo: number,
+  daysAgo: number,
   referencesId?: string,
   reason?: string
 ]
-
-const HOURS_PER_DAY = 24
 
 const LEDGER: LedgerRowSeed[] = [
   [
@@ -408,7 +405,7 @@ const LEDGER: LedgerRowSeed[] = [
     'quote_created',
     'Dental Cleaning',
     12000,
-    40 * HOURS_PER_DAY
+    40
   ],
   [
     'invoice-calhoun',
@@ -416,7 +413,7 @@ const LEDGER: LedgerRowSeed[] = [
     'invoice_issued',
     'Dental Cleaning',
     12000,
-    39 * HOURS_PER_DAY,
+    39,
     'quote-calhoun'
   ],
   [
@@ -425,7 +422,7 @@ const LEDGER: LedgerRowSeed[] = [
     'quote_created',
     'Behavior Consult',
     5000,
-    30 * HOURS_PER_DAY
+    30
   ],
   [
     'invoice-taylor',
@@ -433,7 +430,7 @@ const LEDGER: LedgerRowSeed[] = [
     'invoice_issued',
     'Behavior Consult',
     5000,
-    29 * HOURS_PER_DAY,
+    29,
     'quote-taylor'
   ],
   [
@@ -442,7 +439,7 @@ const LEDGER: LedgerRowSeed[] = [
     'void',
     'Voided Invoice',
     5000,
-    28 * HOURS_PER_DAY,
+    28,
     'invoice-taylor',
     'Invoice voided due to account suspension'
   ],
@@ -452,7 +449,7 @@ const LEDGER: LedgerRowSeed[] = [
     'quote_created',
     'Urgent Care Exam',
     8900,
-    18 * HOURS_PER_DAY
+    18
   ],
   [
     'invoice-rivera',
@@ -460,7 +457,7 @@ const LEDGER: LedgerRowSeed[] = [
     'invoice_issued',
     'Urgent Care Exam',
     8900,
-    17 * HOURS_PER_DAY,
+    17,
     'quote-rivera'
   ],
   [
@@ -469,7 +466,7 @@ const LEDGER: LedgerRowSeed[] = [
     'payment_received',
     MANUAL_PAYMENT_LABEL,
     4500,
-    16 * HOURS_PER_DAY,
+    16,
     'invoice-rivera'
   ],
   [
@@ -478,7 +475,7 @@ const LEDGER: LedgerRowSeed[] = [
     'quote_created',
     'Consultation Visit',
     5400,
-    15 * HOURS_PER_DAY
+    15
   ],
   [
     'invoice-chen',
@@ -486,7 +483,7 @@ const LEDGER: LedgerRowSeed[] = [
     'invoice_issued',
     'Consultation Visit',
     5400,
-    14 * HOURS_PER_DAY,
+    14,
     'quote-chen'
   ],
   [
@@ -495,7 +492,7 @@ const LEDGER: LedgerRowSeed[] = [
     'payment_received',
     MANUAL_PAYMENT_LABEL,
     5400,
-    13 * HOURS_PER_DAY,
+    13,
     'invoice-chen'
   ],
   [
@@ -504,7 +501,7 @@ const LEDGER: LedgerRowSeed[] = [
     'quote_created',
     'New Patient Intake',
     7200,
-    12 * HOURS_PER_DAY
+    12
   ],
   [
     'quote-walsh',
@@ -512,7 +509,7 @@ const LEDGER: LedgerRowSeed[] = [
     'quote_created',
     'Microchip Procedure',
     4600,
-    9 * HOURS_PER_DAY
+    9
   ],
   [
     'invoice-walsh',
@@ -520,7 +517,7 @@ const LEDGER: LedgerRowSeed[] = [
     'invoice_issued',
     'Microchip Procedure',
     4600,
-    8 * HOURS_PER_DAY,
+    8,
     'quote-walsh'
   ],
   [
@@ -529,7 +526,7 @@ const LEDGER: LedgerRowSeed[] = [
     'payment_received',
     MANUAL_PAYMENT_LABEL,
     4600,
-    7 * HOURS_PER_DAY,
+    7,
     'invoice-walsh'
   ],
   [
@@ -538,7 +535,7 @@ const LEDGER: LedgerRowSeed[] = [
     'quote_created',
     'Annual Wellness Exam',
     6500,
-    3 * HOURS_PER_DAY
+    3
   ],
   [
     'invoice-smith',
@@ -546,7 +543,7 @@ const LEDGER: LedgerRowSeed[] = [
     'invoice_issued',
     'Annual Wellness Exam',
     6500,
-    2 * HOURS_PER_DAY,
+    2,
     'quote-smith'
   ],
   [
@@ -555,7 +552,7 @@ const LEDGER: LedgerRowSeed[] = [
     'payment_received',
     MANUAL_PAYMENT_LABEL,
     3000,
-    HOURS_PER_DAY,
+    1,
     'invoice-smith'
   ],
   [
@@ -564,7 +561,7 @@ const LEDGER: LedgerRowSeed[] = [
     'adjustment',
     'Courtesy adjustment',
     -500,
-    12,
+    1,
     'invoice-smith',
     'Courtesy billing adjustment'
   ]
@@ -691,7 +688,17 @@ const ALERTS: AlertRow[] = [
   ]
 ]
 
-const MS_PER_HOUR = 60 * 60 * 1000
+/** When in the day each kind of billing entry was made. */
+const LEDGER_TIME: Record<LedgerEventType, string> = {
+  quote_created: '9:30',
+  invoice_issued: '11:40',
+  payment_received: '14:30',
+  adjustment: '16:45',
+  void: '16:45'
+}
+
+/** Working-hours times for the log, used in turn. */
+const LOG_TIMES = ['9:20', '11:05', '13:40', '15:25']
 
 function at(today: Date, day: number, time: string): Date {
   const [hours = 0, minutes = 0] = time.split(':').map(Number)
@@ -704,6 +711,8 @@ function buildVisit(row: VisitRow, now: Date): SampleAppointment {
   const [id, clientId, petIds, day, time, type, minutes, status] = row
   const [, , , , , , , , procedure = null, notes = []] = row
   const scheduledAt = at(startOfDay(now), day, time)
+  // Notes are from the visit itself, or from now if it hasn't begun.
+  const writtenAt = scheduledAt < now ? scheduledAt : now
 
   return {
     id,
@@ -720,11 +729,7 @@ function buildVisit(row: VisitRow, now: Date): SampleAppointment {
         content,
         author,
         petIds: [...notePetIds],
-        // Finished visits were written up the same day. Others were noted
-        // when the visit was booked.
-        createdAt: FINISHED_STATUSES.has(status)
-          ? scheduledAt
-          : addDays(now, -1)
+        createdAt: writtenAt
       })
     )
   }
@@ -751,7 +756,11 @@ export function buildSampleClinic(now = new Date()): SampleClinicData {
         channel,
         summary,
         loggedBy,
-        occurredAt: addDays(now, -daysAgo)
+        occurredAt: at(
+          today,
+          -daysAgo,
+          LOG_TIMES[index % LOG_TIMES.length] ?? ''
+        )
       })
     ),
     ledger: LEDGER.map(
@@ -761,7 +770,7 @@ export function buildSampleClinic(now = new Date()): SampleClinicData {
         type,
         label,
         amountCents,
-        hoursAgo,
+        daysAgo,
         referencesId = null,
         reason = null
       ]): LedgerEvent => ({
@@ -770,7 +779,7 @@ export function buildSampleClinic(now = new Date()): SampleClinicData {
         type,
         label,
         amountCents,
-        createdAt: new Date(now.getTime() - hoursAgo * MS_PER_HOUR),
+        createdAt: at(today, -daysAgo, LEDGER_TIME[type]),
         referencesId,
         reason
       })

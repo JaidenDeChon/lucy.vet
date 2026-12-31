@@ -52,7 +52,7 @@ const visits = computed(() =>
     :items="tabs"
     variant="link"
     class="w-full gap-0"
-    :ui="{ list: 'overflow-x-auto', trigger: 'shrink-0', content: 'p-4 sm:p-6' }"
+    :ui="{ list: 'overflow-x-auto overflow-y-hidden [scrollbar-width:none]', indicator: 'bottom-0', trigger: 'shrink-0', content: 'p-4 sm:p-6' }"
   >
     <template #general>
       <SampleClinicClientForm :client="client" />

@@ -67,11 +67,15 @@ const cards = computed(() =>
     <UPageCard
       v-for="card in cards"
       :key="card.title"
+      :title="card.title"
       :to="card.to"
       variant="outline"
-      :ui="{ container: 'p-4 sm:p-5' }"
+      :ui="{
+        container: 'gap-y-2 p-4 sm:p-5',
+        title: 'text-xs font-semibold uppercase tracking-wide text-muted'
+      }"
     >
-      <div class="flex flex-col gap-2">
+      <template #leading>
         <span
           class="flex size-10 items-center justify-center rounded-full ring ring-inset"
           :class="card.color"
@@ -81,9 +85,10 @@ const cards = computed(() =>
             class="size-5"
           />
         </span>
-        <span class="text-xs font-semibold uppercase tracking-wide text-muted">{{ card.title }}</span>
-        <span class="text-2xl font-semibold tabular-nums text-highlighted">{{ card.value }}</span>
-      </div>
+      </template>
+      <p class="text-2xl font-semibold tabular-nums text-highlighted">
+        {{ card.value }}
+      </p>
     </UPageCard>
   </div>
 

@@ -5,7 +5,13 @@ const title = 'Try Lucy VPMS'
 const description =
   'Click around a sample veterinary clinic in Lucy VPMS. No sign-up, and nothing you do is saved.'
 
-useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
+useSeoMeta({
+  titleTemplate: '',
+  title,
+  ogTitle: title,
+  description,
+  ogDescription: description
+})
 
 // Gives this page, and the menus and dialogs it opens, the app's own colors.
 useHead({ htmlAttrs: { class: 'sample-clinic' } })

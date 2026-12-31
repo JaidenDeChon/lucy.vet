@@ -122,6 +122,7 @@ export const SEX_ICON: Record<Sex, string> = {
   male: 'i-lucide-mars',
   female: 'i-lucide-venus'
 }
+// The app's own badge colors for a pet's sex, which stand for no status.
 export const SEX_BADGE_CLASS: Record<Sex, string> = {
   male: 'bg-blue-400/20 text-blue-800 dark:text-blue-300',
   female: 'bg-pink-400/20 text-pink-800 dark:text-pink-300'
@@ -175,6 +176,7 @@ export const INVENTORY_CATEGORY_LABEL: Record<InventoryCategory, string> = {
   medications: 'Medications',
   fluids: 'Fluids & Medications'
 }
+// The app's own category colors, which stand for no status.
 export const INVENTORY_CATEGORY_CLASS: Record<InventoryCategory, string> = {
   medical: 'bg-emerald-400/20 text-emerald-800 dark:text-emerald-300',
   medications: 'bg-purple-400/20 text-purple-800 dark:text-purple-300',

@@ -161,6 +161,7 @@ function save() {
             :filter-fields="['label', 'description']"
             :search-input="{ placeholder: 'Search clients or pets…' }"
             placeholder="Choose a client"
+            :aria-label="`Client: ${clientId ? clinic.clientName(clientId) : 'none chosen'}`"
             class="w-full"
           />
         </UFormField>

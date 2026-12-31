@@ -59,12 +59,12 @@ const client = computed(() =>
 // A new screen starts at its top, with focus there for keyboard and screen
 // reader users.
 const main = useTemplateRef<HTMLElement>('main')
-const focusMain = () => main.value?.focus()
+const focusMain = () => main.value?.focus({ preventScroll: true })
 
 watch([view, clientId], async () => {
   await nextTick()
-  main.value?.parentElement?.scrollTo({ top: 0 })
   focusMain()
+  main.value?.parentElement?.scrollTo({ top: 0 })
 })
 </script>
 

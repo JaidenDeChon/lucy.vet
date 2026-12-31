@@ -127,7 +127,7 @@ const dayLabel = (date: Date, count: number) =>
       >
         <button
           type="button"
-          class="ms-auto flex size-6 items-center justify-center rounded-full text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="ms-auto flex size-6 items-center justify-center rounded-full text-xs font-medium focus-ring"
           :class="day.isToday
             ? 'bg-primary text-inverted'
             : day.isInMonth ? 'text-default' : 'text-muted'"
@@ -152,7 +152,7 @@ const dayLabel = (date: Date, count: number) =>
           v-for="visit in day.visits.slice(0, MAX_VISITS_SHOWN)"
           :key="visit.id"
           type="button"
-          class="hidden items-center gap-1 truncate rounded px-1.5 py-0.5 text-left text-xs leading-tight focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary sm:flex"
+          class="hidden items-center gap-1 truncate rounded px-1.5 py-0.5 text-left text-xs leading-tight focus-ring sm:flex"
           :class="appointmentChipClass(visit.type)"
           @click.stop="openVisit(visit.id)"
         >
