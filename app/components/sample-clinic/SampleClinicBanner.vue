@@ -24,7 +24,7 @@ async function startOver() {
       Everyone here is made up. Your changes stay in this tab and are gone when you close it.
     </p>
 
-    <div class="flex items-center gap-1">
+    <div class="-ms-2.5 flex flex-wrap items-center gap-1 sm:ms-0">
       <UButton
         label="Start over"
         icon="i-lucide-rotate-ccw"
@@ -32,6 +32,14 @@ async function startOver() {
         variant="ghost"
         size="sm"
         @click="startOver"
+      />
+      <UButton
+        label="Ask for a demo"
+        icon="i-lucide-calendar-plus"
+        color="neutral"
+        variant="ghost"
+        size="sm"
+        to="/get-started#join"
       />
       <UButton
         label="Back to lucy.vet"
