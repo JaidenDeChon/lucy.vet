@@ -95,8 +95,11 @@ function issueBadge(item: InventoryItem) {
     :data="items"
     :columns="columns"
     caption="Inventory items"
-    class="shrink-0 rounded-md border border-default bg-panel"
-    :ui="{ thead: 'bg-elevated' }"
+    tabindex="0"
+    role="region"
+    aria-label="Inventory items"
+    class="shrink-0 rounded-md border border-default bg-panel focus-ring"
+    :ui="{ thead: 'bg-elevated', th: 'max-xl:whitespace-nowrap' }"
   >
     <template #name-cell="{ row }">
       <div class="flex items-center gap-2">

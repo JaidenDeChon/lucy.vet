@@ -67,7 +67,10 @@ const openClient = (client: SampleClient) =>
     :data="matches"
     :columns="columns"
     caption="Clients"
-    class="shrink-0 rounded-md border border-default bg-panel"
+    tabindex="0"
+    role="region"
+    aria-label="Clients"
+    class="shrink-0 rounded-md border border-default bg-panel focus-ring"
     :ui="{ thead: 'bg-elevated', tr: 'relative hover:bg-hover' }"
   >
     <template #lastName-cell="{ row }">
